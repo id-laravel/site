@@ -1,76 +1,107 @@
-# Compass
+# ID Laravel
 
-Platform pembelajaran berbasis web yang menyediakan materi pelajaran, wawancara (interviews), dan berbagai sumber belajar (resources).
+Situs [id-laravel.com](https://id-laravel.com) — kumpulan tutorial, tips, dan catatan Laravel
+berbahasa Indonesia yang ditulis komunitas sejak 2013.
+
+Repositori ini adalah penulisan ulang situs lama (Jigsaw + Blade + Vue) ke stack modern, dengan
+seluruh 42 artikel arsip ikut dimigrasikan.
 
 ## Tech Stack
 
-- [Remix](https://remix.run/) v3 (beta) — Framework full-stack React
-- [Tailwind CSS](https://tailwindcss.com/) v4 — Utility-first CSS
-- [TypeScript](https://www.typescriptlang.org/) — Type-safe JavaScript
+- [Remix](https://remix.run/) v3 (beta) — framework full-stack
+- [Tailwind CSS](https://tailwindcss.com/) v4
+- [TypeScript](https://www.typescriptlang.org/)
 - Node.js >= 24.3.0
 
-## Fitur
-
-- 📖 Pelajaran (lessons) dengan dukungan Markdown dan video
-- 🎙️ Halaman wawancara (interviews)
-- 📚 Halaman sumber belajar (resources)
-- 🔐 Autentikasi dengan OTP
+Tidak ada basis data. Seluruh konten dibaca dari berkas Markdown saat proses dijalankan.
 
 ## Memulai
 
-### Prasyarat
-
-- Node.js >= 24.3.0
-
-### Instalasi
-
 ```bash
 npm install
+npm run dev      # http://localhost:44200
 ```
 
-### Development
+Perintah lain:
 
 ```bash
-npm run dev
+npm run css        # build Tailwind ke public/styles.css
+npm run typecheck  # tsc --noEmit
+npm start          # mode produksi
 ```
 
-Aplikasi akan berjalan di `http://localhost:44200`.
-
-### Build CSS
-
-```bash
-npm run css
-```
-
-### Type Check
-
-```bash
-npm run typecheck
-```
-
-### Production
-
-```bash
-npm start
-```
+> Jalankan `npm run css` setiap kali menambah kelas Tailwind baru — `npm run dev` tidak
+> mengawasi CSS.
 
 ## Struktur Proyek
 
 ```
 ├── app/
-│   ├── actions/       # Server actions (controller)
-│   ├── assets/        # Client-side asset entries
-│   ├── data/          # Data/content files
-│   ├── lib/           # Utility & helper modules
-│   ├── middleware/    # Server middleware (render)
-│   ├── styles/        # Tailwind CSS source
-│   └── ui/            # React components & pages
-├── public/            # Static files
-├── server.ts          # HTTP server entry point
-├── package.json
+│   ├── actions/controller.tsx   # satu handler per route
+│   ├── assets/                  # skrip sisi klien (dialog, TOC, tema)
+│   ├── data/posts/              # 42 artikel Markdown + frontmatter
+│   ├── lib/
+│   │   ├── markdown.ts          # parser Markdown
+│   │   ├── posts.ts             # pemuatan artikel, kategori, relasi
+│   │   └── site.ts              # metadata situs & navigasi
+│   ├── middleware/render.tsx    # streaming SSR
+│   ├── styles/                  # sumber Tailwind + tipografi artikel
+│   └── ui/                      # komponen & halaman
+├── public/uploads/              # gambar artikel hasil migrasi
+├── server.ts
 └── tsconfig.json
 ```
 
+## Rute
+
+| Rute | Keterangan |
+|---|---|
+| `/` | Beranda — artikel terbaru dan daftar kategori |
+| `/post/:slug` | Halaman artikel |
+| `/kategori/:slug` | Indeks per kategori |
+| `/arsip` | Seluruh artikel |
+| `/sumber-belajar` | Rujukan belajar pilihan |
+| `/cerita-developer` | Rubrik wawancara (belum ada isi) |
+| `/tentang`, `/kontak` | Halaman statis |
+| `/feed.atom`, `/sitemap.xml` | Feed dan sitemap |
+
+Pola `/post/:slug` sengaja dipertahankan sama persis dengan situs Jigsaw lama, sehingga seluruh
+tautan lama dan peringkat pencarian tetap utuh.
+
+## Menulis Artikel
+
+Buat berkas baru di `app/data/posts/<slug>.md`. Nama berkas menjadi URL-nya.
+
+```markdown
+---
+title: "Judul Artikel"
+author: "Nama Penulis"
+date: 2026-01-31
+categories: [laravel, dasar]
+---
+
+Isi artikel. Tidak perlu menulis ulang judul di badan tulisan.
+```
+
+`categories` harus memakai slug yang terdaftar di `CATEGORIES` pada `app/lib/posts.ts`.
+Bila `description` tidak diisi, ringkasan diambil otomatis dari paragraf pertama.
+
+### Markdown yang didukung
+
+Heading, paragraf, penekanan, tautan, gambar, daftar bertingkat, kutipan, tabel (pipa maupun
+HTML), garis pemisah, blok kode berpagar maupun berindentasi (tab atau 4 spasi), `<figure>`
+bertakarir, dan sematan video dari host yang diizinkan.
+
+HTML mentah diurai memakai daftar-putih tag lalu diubah menjadi node terstruktur — markup di luar
+daftar itu dibuang, sehingga isi artikel tidak bisa menyuntikkan skrip.
+
+### Catatan tentang gambar
+
+28 gambar pada artikel 2013–2015 dulu dihosting di folder publik Dropbox yang dimatikan pada 2017.
+Berkasnya sudah tidak ada. Rujukan tersebut ditandai dengan skema `missing://` dan dirender sebagai
+kotak bertanda "Gambar tidak lagi tersedia" beserta teks alternatifnya — supaya jelas ada ilustrasi
+yang hilang, bukan dihapus diam-diam. Mengganti gambar cukup dengan menyunting `src`-nya.
+
 ## Lisensi
 
-Private project.
+Konten artikel milik masing-masing penulis.

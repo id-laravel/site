@@ -105,17 +105,75 @@
     border-radius: var(--radius-lg);
     padding: --spacing(3) --spacing(4);
     overflow-x: auto;
+    background-color: var(--color-gray-900);
+    font-family: var(--font-mono);
+    tab-size: 4;
+
+    @variant dark {
+      background-color: --alpha(var(--color-black) / 40%);
+      outline: --alpha(var(--color-white) / 10%) solid 1px;
+    }
 
     > code {
       display: block;
       font-size: var(--text-sm);
       line-height: --spacing(5);
       color: var(--color-white);
+      white-space: pre;
+
+      /* Inline-code quotes must not leak into fenced blocks. */
+      &::before,
+      &::after {
+        content: none;
+      }
     }
 
     &::selection {
       background-color: --alpha(var(--color-white) / 15%);
     }
+  }
+
+  blockquote {
+    border-left: 3px solid --alpha(var(--color-gray-950) / 15%);
+    padding-left: --spacing(5);
+    color: var(--color-gray-600);
+    font-style: italic;
+
+    @variant dark {
+      border-left-color: --alpha(var(--color-white) / 20%);
+      color: var(--color-gray-400);
+    }
+
+    /* The border already sets the block apart; drop the stacked margin. */
+    > * + * {
+      margin-top: --spacing(4);
+    }
+  }
+
+  figure {
+    > figcaption {
+      margin-top: --spacing(2);
+    }
+  }
+
+  table {
+    display: table;
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  hr {
+    margin-top: --spacing(10);
+    margin-bottom: --spacing(10);
+  }
+
+  /* List items hold full blocks, so their inner paragraphs sit flush. */
+  li > p:first-child {
+    margin-top: 0;
+  }
+
+  li > * + * {
+    margin-top: --spacing(3);
   }
 
   img {
