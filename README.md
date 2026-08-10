@@ -118,11 +118,18 @@ tidak dipakai di mana pun — logomark situs ini adalah monogram "ID" milik send
 Kebijakan tersebut juga meminta agar "Laravel" tidak menjadi kata pertama pada nama proyek;
 karena itu nama situs tetap "ID Laravel", bukan sebaliknya.
 
+Situs ini tidak menawarkan produk atau jasa apa pun. Isinya murni berbagi pengetahuan, dan
+seluruh ajakan yang ada mengarah pada kontribusi tulisan — bukan transaksi. Pembatasan
+"commercial use" pada kebijakan tersebut karenanya tidak berlaku selama sifat situs ini tidak
+berubah.
+
 > **Perlu ditindaklanjuti pemilik situs.** Kebijakan yang sama mengatur bahwa **nama domain yang
-> memuat "Laravel"** dan **penggunaan komersial atas nama Laravel** memerlukan izin tertulis.
-> Domain `id-laravel.com` dan halaman `/kontak` yang menawarkan jasa pengembangan masuk ke dua
-> kategori itu. Perubahan di repositori ini tidak menyelesaikannya — ajukan permohonan lisensi
-> melalui laravel.com/legal/trademark atau legal@laravel.com. Catatan ini bukan nasihat hukum.
+> memuat "Laravel"** memerlukan izin tertulis, dan `id-laravel.com` termasuk di dalamnya.
+> Perubahan di repositori ini tidak menyelesaikannya — ajukan permohonan lisensi melalui
+> laravel.com/legal/trademark atau legal@laravel.com. Catatan ini bukan nasihat hukum.
+>
+> Bila kelak situs ini kembali menawarkan jasa, pembatasan penggunaan komersial ikut berlaku dan
+> perlu izin tersendiri.
 
 ## Lisensi
 

@@ -2,7 +2,7 @@ import type { Handle } from 'remix/ui'
 
 import type { BlockNode, Heading } from '../../lib/markdown.ts'
 import { formatDate, postUrl, type Post } from '../../lib/posts.ts'
-import { ConsultationCta } from '../cta.tsx'
+import { ContributeCta } from '../cta.tsx'
 import { Markdown } from '../markdown.tsx'
 import { CategoryPill } from '../post-card.tsx'
 import { SiteLayout } from '../site-layout.tsx'
@@ -54,7 +54,7 @@ export function PostPage(handle: Handle<{
               </div>
 
               <div className="mt-16">
-                <ConsultationCta compact />
+                <ContributeCta compact />
               </div>
 
               {previous || next ? (

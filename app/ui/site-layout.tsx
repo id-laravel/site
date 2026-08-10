@@ -35,7 +35,7 @@ function SiteHeader(handle: Handle<{ currentPath?: string }>) {
               href="/kontak"
               className="rounded-full bg-gray-950 px-3.5 py-1 text-sm/6 font-semibold text-white hover:bg-gray-800 dark:bg-white dark:text-gray-950 dark:hover:bg-gray-200"
             >
-              Konsultasi
+              Kontribusi
             </a>
           </nav>
 
@@ -76,7 +76,7 @@ function MobileNavigation() {
               href="/kontak"
               className="mt-3 rounded-full bg-gray-950 px-3.5 py-1.5 text-center text-sm/6 font-semibold text-white dark:bg-white dark:text-gray-950"
             >
-              Konsultasi
+              Kontribusi
             </a>
           </div>
         </div>
@@ -117,8 +117,7 @@ function SiteFooter() {
         <div>
           <h2 className="text-sm/6 font-semibold text-gray-950 dark:text-white">Kontak</h2>
           <p className="mt-3 text-sm/6 text-gray-600 dark:text-gray-400">
-            Kritik, saran, tawaran kerja sama, atau kebutuhan pengembangan sistem informasi bisa
-            dikirim ke{' '}
+            Kritik, saran, koreksi artikel, atau naskah yang ingin diterbitkan bisa dikirim ke{' '}
             <a
               href={`mailto:${site.email}`}
               className="font-medium text-gray-950 underline underline-offset-4 dark:text-white"

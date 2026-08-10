@@ -3,7 +3,7 @@ import type { Handle } from 'remix/ui'
 import type { Category, Post } from '../../lib/posts.ts'
 import { categoryUrl } from '../../lib/posts.ts'
 import { site } from '../../lib/site.ts'
-import { ConsultationCta } from '../cta.tsx'
+import { ContributeCta } from '../cta.tsx'
 import { PostList } from '../post-card.tsx'
 import { Container, SiteLayout } from '../site-layout.tsx'
 
@@ -59,7 +59,7 @@ export function HomePage(handle: Handle<{
         </Container>
 
         <Container className="mt-20">
-          <ConsultationCta />
+          <ContributeCta />
         </Container>
       </SiteLayout>
     )

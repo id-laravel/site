@@ -115,8 +115,8 @@ export default createController(routes, {
     kontak(context) {
       return context.render(
         <Document
-          title={`Kontak — ${site.name}`}
-          description="Diskusikan kebutuhan pengembangan sistem informasi berbasis Laravel."
+          title={`Kontak & kontribusi — ${site.name}`}
+          description="Cara mengirim tulisan, mengoreksi artikel, dan menghubungi pengelola situs."
         >
           <KontakPage />
         </Document>,

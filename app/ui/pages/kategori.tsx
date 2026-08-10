@@ -1,7 +1,7 @@
 import type { Handle } from 'remix/ui'
 
 import type { Category, Post } from '../../lib/posts.ts'
-import { ConsultationCta } from '../cta.tsx'
+import { ContributeCta } from '../cta.tsx'
 import { PostList } from '../post-card.tsx'
 import { Container, SiteLayout } from '../site-layout.tsx'
 
@@ -35,7 +35,7 @@ export function KategoriPage(handle: Handle<{ category: Category; posts: Post[] 
           </div>
 
           <div className="mt-20">
-            <ConsultationCta />
+            <ContributeCta />
           </div>
         </Container>
       </SiteLayout>

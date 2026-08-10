@@ -1,7 +1,7 @@
 import type { Handle } from 'remix/ui'
 
 import { site, trademark } from '../../lib/site.ts'
-import { ConsultationCta } from '../cta.tsx'
+import { ContributeCta } from '../cta.tsx'
 import { Container, SiteLayout } from '../site-layout.tsx'
 
 export function TentangPage(handle: Handle<{
@@ -65,7 +65,7 @@ export function TentangPage(handle: Handle<{
           </div>
 
           <div className="mt-16 max-w-2xl">
-            <ConsultationCta />
+            <ContributeCta />
           </div>
         </Container>
       </SiteLayout>
