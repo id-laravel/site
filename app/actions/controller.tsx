@@ -1,17 +1,29 @@
 import { createController } from 'remix/router'
 
 import { assetServer } from '../assets.ts'
-import { getInterview, getInterviewTranscript } from '../lib/interviews.ts'
-import { getLesson } from '../lib/lessons.ts'
-import { loadLessonContent } from '../lib/markdown.ts'
+import { getHeadings } from '../lib/markdown.ts'
+import {
+  getAuthors,
+  getCategoriesWithCounts,
+  getCategory,
+  getPost,
+  getPosts,
+  getPostsByCategory,
+  getRelatedPosts,
+  postUrl,
+  categoryUrl,
+} from '../lib/posts.ts'
+import { site } from '../lib/site.ts'
 import { routes } from '../routes.ts'
 import { Document } from '../ui/document.tsx'
-import { LoginPage, OtpPage } from '../ui/pages/auth.tsx'
+import { ArsipPage } from '../ui/pages/arsip.tsx'
+import { CeritaDeveloperPage } from '../ui/pages/cerita-developer.tsx'
 import { HomePage } from '../ui/pages/home.tsx'
-import { InterviewPage } from '../ui/pages/interview.tsx'
-import { InterviewsPage } from '../ui/pages/interviews.tsx'
-import { LessonPage } from '../ui/pages/lesson.tsx'
-import { ResourcesPage } from '../ui/pages/resources.tsx'
+import { KategoriPage } from '../ui/pages/kategori.tsx'
+import { KontakPage } from '../ui/pages/kontak.tsx'
+import { PostPage } from '../ui/pages/post.tsx'
+import { SumberBelajarPage } from '../ui/pages/sumber-belajar.tsx'
+import { TentangPage } from '../ui/pages/tentang.tsx'
 
 export default createController(routes, {
   actions: {
@@ -21,84 +33,202 @@ export default createController(routes, {
       )
     },
 
-    home(context) {
+    async home(context) {
+      let [posts, categories] = await Promise.all([getPosts(), getCategoriesWithCounts()])
+
+      return context.render(
+        <Document title={`${site.name} — ${site.tagline}`} description={site.description}>
+          <HomePage posts={posts.slice(0, 10)} categories={categories} total={posts.length} />
+        </Document>,
+      )
+    },
+
+    async arsip(context) {
+      let [posts, categories] = await Promise.all([getPosts(), getCategoriesWithCounts()])
+
       return context.render(
         <Document
-          title="Compass - Navigate life with courage"
-          description="A comprehensive journey that helps you navigate uncertainty and make choices aligned with your values and goals."
+          title={`Semua artikel — ${site.name}`}
+          description={`Arsip lengkap ${posts.length} artikel Laravel berbahasa Indonesia.`}
         >
-          <HomePage />
+          <ArsipPage posts={posts} categories={categories} />
         </Document>,
       )
     },
 
-    login(context) {
-      return context.render(
-        <Document title="Login - Compass">
-          <LoginPage />
-        </Document>,
-      )
-    },
+    async post(context) {
+      let entry = await getPost(context.params.slug)
+      if (!entry) return notFound()
 
-    otp(context) {
-      return context.render(
-        <Document title="Enter one-time password - Compass">
-          <OtpPage />
-        </Document>,
-      )
-    },
+      let related = await getRelatedPosts(entry.post)
 
-    interviews(context) {
       return context.render(
         <Document
-          title="Interviews - Compass"
-          description="Explore interviews with industry experts and thought leaders."
+          title={`${entry.post.title} — ${site.name}`}
+          description={entry.post.excerpt}
+          canonical={`${site.url}${postUrl(entry.post.slug)}`}
+          type="article"
         >
-          <InterviewsPage />
+          <PostPage
+            post={entry.post}
+            content={entry.content}
+            headings={getHeadings(entry.content)}
+            previous={entry.previous}
+            next={entry.next}
+            related={related}
+          />
         </Document>,
       )
     },
 
-    async interview(context) {
-      let interview = getInterview(context.params.slug)
-      if (!interview) return notFound()
+    async kategori(context) {
+      let category = getCategory(context.params.slug)
+      if (!category) return notFound()
 
-      let transcript = await getInterviewTranscript(context.params.slug)
+      let posts = await getPostsByCategory(category.slug)
+      if (posts.length === 0) return notFound()
 
-      return context.render(
-        <Document title={`${interview.name} - Compass`} description={interview.subtitle}>
-          <InterviewPage interview={interview} transcript={transcript} />
-        </Document>,
-      )
-    },
-
-    resources(context) {
       return context.render(
         <Document
-          title="Resources - Compass"
-          description="A collection of resources that can help you navigate uncertainty and make choices aligned with your values and goals."
+          title={`${category.name} — ${site.name}`}
+          description={category.description}
+          canonical={`${site.url}${categoryUrl(category.slug)}`}
         >
-          <ResourcesPage />
+          <KategoriPage category={category} posts={posts} />
         </Document>,
       )
     },
 
-    async lesson(context) {
-      let lesson = getLesson(context.params.slug)
-      if (!lesson) return notFound()
-
-      let content = await loadLessonContent(context.params.slug)
-      if (!content) return notFound()
+    async tentang(context) {
+      let [authors, posts] = await Promise.all([getAuthors(), getPosts()])
 
       return context.render(
-        <Document title={`${lesson.title} - Compass`} description={lesson.description}>
-          <LessonPage lesson={lesson} content={content} />
+        <Document
+          title={`Tentang — ${site.name}`}
+          description={`Sejarah dan kontributor di balik ${site.name}.`}
+        >
+          <TentangPage authors={authors} total={posts.length} />
         </Document>,
       )
+    },
+
+    kontak(context) {
+      return context.render(
+        <Document
+          title={`Kontak & kontribusi — ${site.name}`}
+          description="Cara mengirim tulisan, mengoreksi artikel, dan menghubungi pengelola situs."
+        >
+          <KontakPage />
+        </Document>,
+      )
+    },
+
+    sumberBelajar(context) {
+      return context.render(
+        <Document
+          title={`Sumber belajar — ${site.name}`}
+          description="Rujukan pilihan untuk belajar Laravel dan PHP."
+        >
+          <SumberBelajarPage />
+        </Document>,
+      )
+    },
+
+    ceritaDeveloper(context) {
+      return context.render(
+        <Document
+          title={`Cerita developer — ${site.name}`}
+          description="Wawancara dengan developer Indonesia yang membangun dengan Laravel."
+        >
+          <CeritaDeveloperPage />
+        </Document>,
+      )
+    },
+
+    cerita() {
+      // No interviews have been published yet.
+      return notFound()
+    },
+
+    async feed() {
+      let posts = await getPosts()
+      let updated = new Date().toISOString()
+
+      let entries = posts
+        .slice(0, 20)
+        .map((post) => {
+          let url = `${site.url}${postUrl(post.slug)}`
+          return [
+            '  <entry>',
+            `    <title>${escapeXml(post.title)}</title>`,
+            `    <link href="${url}"/>`,
+            `    <id>${url}</id>`,
+            `    <updated>${new Date(`${post.date}T00:00:00Z`).toISOString()}</updated>`,
+            `    <author><name>${escapeXml(post.author)}</name></author>`,
+            `    <summary>${escapeXml(post.excerpt)}</summary>`,
+            '  </entry>',
+          ].join('\n')
+        })
+        .join('\n')
+
+      let body = [
+        '<?xml version="1.0" encoding="utf-8"?>',
+        '<feed xmlns="http://www.w3.org/2005/Atom">',
+        `  <title>${escapeXml(site.name)}</title>`,
+        `  <subtitle>${escapeXml(site.tagline)}</subtitle>`,
+        `  <link href="${site.url}/"/>`,
+        `  <link rel="self" href="${site.url}/feed.atom"/>`,
+        `  <id>${site.url}/</id>`,
+        `  <updated>${updated}</updated>`,
+        entries,
+        '</feed>',
+      ].join('\n')
+
+      return new Response(body, {
+        headers: { 'Content-Type': 'application/atom+xml; charset=utf-8' },
+      })
+    },
+
+    async sitemap() {
+      let [posts, categories] = await Promise.all([getPosts(), getCategoriesWithCounts()])
+
+      let urls = [
+        '/',
+        '/arsip',
+        '/sumber-belajar',
+        '/cerita-developer',
+        '/tentang',
+        '/kontak',
+        ...categories.map((category) => categoryUrl(category.slug)),
+        ...posts.map((post) => postUrl(post.slug)),
+      ]
+
+      let body = [
+        '<?xml version="1.0" encoding="UTF-8"?>',
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+        ...urls.map((url) => `  <url><loc>${site.url}${url}</loc></url>`),
+        '</urlset>',
+      ].join('\n')
+
+      return new Response(body, {
+        headers: { 'Content-Type': 'application/xml; charset=utf-8' },
+      })
     },
   },
 })
 
+function escapeXml(value: string): string {
+  return value
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&apos;')
+}
+
 function notFound(): Response {
-  return new Response('Not Found', { status: 404, headers: { 'Content-Type': 'text/plain' } })
+  return new Response('Halaman tidak ditemukan', {
+    status: 404,
+    headers: { 'Content-Type': 'text/plain; charset=utf-8' },
+  })
 }

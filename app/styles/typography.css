@@ -105,17 +105,187 @@
     border-radius: var(--radius-lg);
     padding: --spacing(3) --spacing(4);
     overflow-x: auto;
+    background-color: var(--color-gray-900);
+    font-family: var(--font-mono);
+    tab-size: 4;
+
+    @variant dark {
+      background-color: --alpha(var(--color-black) / 40%);
+      outline: --alpha(var(--color-white) / 10%) solid 1px;
+    }
 
     > code {
       display: block;
       font-size: var(--text-sm);
       line-height: --spacing(5);
       color: var(--color-white);
+      white-space: pre;
+
+      /* Inline-code quotes must not leak into fenced blocks. */
+      &::before,
+      &::after {
+        content: none;
+      }
     }
 
     &::selection {
       background-color: --alpha(var(--color-white) / 15%);
     }
+  }
+
+  /* The code surface is dark in both themes, so one token palette serves both. */
+  .code-block {
+    position: relative;
+
+    /* `.prose * + *` would otherwise push the <pre>, the copy button and every
+       token span down by a full stack gap. */
+    * + * {
+      margin-top: 0;
+    }
+  }
+
+  .code-block__actions {
+    position: absolute;
+    top: --spacing(2);
+    right: --spacing(2);
+    display: flex;
+    align-items: center;
+    gap: --spacing(2);
+    margin-top: 0;
+  }
+
+  .code-block__lang {
+    font-size: var(--text-xs);
+    line-height: var(--text-xs--line-height);
+    color: --alpha(var(--color-white) / 40%);
+    user-select: none;
+
+    /* Hidden on narrow screens so it never crowds the copy button. */
+    @media (width < 40rem) {
+      display: none;
+    }
+  }
+
+  .code-block__copy {
+    display: inline-flex;
+    align-items: center;
+    gap: --spacing(1.5);
+    border-radius: var(--radius-md);
+    padding: --spacing(1) --spacing(2);
+    font-size: var(--text-xs);
+    line-height: var(--text-xs--line-height);
+    font-weight: var(--font-weight-medium);
+    color: --alpha(var(--color-white) / 60%);
+    background-color: --alpha(var(--color-white) / 8%);
+    cursor: pointer;
+    opacity: 0.6;
+    transition: opacity 150ms, color 150ms, background-color 150ms;
+
+    &:hover {
+      color: var(--color-white);
+      background-color: --alpha(var(--color-white) / 15%);
+    }
+
+    /* Keyboard users get the same affordance as pointer users. */
+    &:focus-visible {
+      opacity: 1;
+      outline: 2px solid --alpha(var(--color-white) / 50%);
+      outline-offset: 2px;
+    }
+
+    &[data-copied] {
+      color: var(--color-green-400);
+      opacity: 1;
+    }
+  }
+
+  .code-block:hover .code-block__copy {
+    opacity: 1;
+  }
+
+  /* Pointer-less devices have no hover, so keep it permanently legible. */
+  @media (hover: none) {
+    .code-block__copy {
+      opacity: 1;
+    }
+  }
+
+  .tok-comment {
+    color: var(--color-gray-500);
+    font-style: italic;
+  }
+  .tok-string {
+    color: var(--color-emerald-300);
+  }
+  .tok-keyword {
+    color: var(--color-violet-300);
+  }
+  .tok-builtin {
+    color: var(--color-sky-300);
+  }
+  .tok-number {
+    color: var(--color-amber-300);
+  }
+  .tok-variable {
+    color: var(--color-orange-300);
+  }
+  .tok-function {
+    color: var(--color-blue-300);
+  }
+  .tok-tag {
+    color: var(--color-rose-300);
+  }
+  .tok-attr {
+    color: var(--color-yellow-200);
+  }
+  .tok-directive {
+    color: var(--color-pink-300);
+  }
+  .tok-operator {
+    color: --alpha(var(--color-white) / 70%);
+  }
+
+  blockquote {
+    border-left: 3px solid --alpha(var(--color-gray-950) / 15%);
+    padding-left: --spacing(5);
+    color: var(--color-gray-600);
+    font-style: italic;
+
+    @variant dark {
+      border-left-color: --alpha(var(--color-white) / 20%);
+      color: var(--color-gray-400);
+    }
+
+    /* The border already sets the block apart; drop the stacked margin. */
+    > * + * {
+      margin-top: --spacing(4);
+    }
+  }
+
+  figure {
+    > figcaption {
+      margin-top: --spacing(2);
+    }
+  }
+
+  table {
+    display: table;
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  hr {
+    margin-top: --spacing(10);
+    margin-bottom: --spacing(10);
+  }
+
+  /* List items hold full blocks, so their inner paragraphs sit flush. */
+  li > p:first-child {
+    margin-top: 0;
+  }
+
+  li > * + * {
+    margin-top: --spacing(3);
   }
 
   img {

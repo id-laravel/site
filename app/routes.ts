@@ -3,11 +3,14 @@ import { get, route } from 'remix/routes'
 export const routes = route({
   assets: get('/assets/*path'),
   home: '/',
-  login: '/login',
-  otp: '/otp',
-  interviews: '/interviews',
-  interview: get('/interviews/:slug'),
-  resources: '/resources',
-  // Keep the catch-all lesson route last so specific paths win.
-  lesson: get('/:slug'),
+  post: get('/post/:slug'),
+  kategori: get('/kategori/:slug'),
+  arsip: '/arsip',
+  sumberBelajar: '/sumber-belajar',
+  ceritaDeveloper: '/cerita-developer',
+  cerita: get('/cerita-developer/:slug'),
+  tentang: '/tentang',
+  kontak: '/kontak',
+  feed: '/feed.atom',
+  sitemap: '/sitemap.xml',
 })
