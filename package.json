@@ -1,0 +1,23 @@
+{
+  "name": "compass",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "NODE_ENV=development node --watch --import remix/node-tsx server.ts",
+    "start": "NODE_ENV=production node --import remix/node-tsx server.ts",
+    "typecheck": "tsc --noEmit",
+    "css": "tailwindcss -i app/styles/tailwind.css -o public/styles.css"
+  },
+  "engines": {
+    "node": ">=24.3.0"
+  },
+  "dependencies": {
+    "remix": "^3.0.0-beta.5"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "4.3.3",
+    "@types/node": "latest",
+    "tailwindcss": "4.3.3",
+    "typescript": "latest"
+  }
+}
