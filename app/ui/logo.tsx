@@ -20,7 +20,7 @@ export function Logo(handle: Handle<{ className?: string }>) {
     <span className={cx(handle.props.className, 'inline-flex items-center gap-2.5')}>
       <LogoMark className="h-7 w-7 shrink-0" />
       <span className="text-base font-semibold tracking-tight text-gray-950 dark:text-white">
-        ID Laravel
+        Laravel
       </span>
     </span>
   )
