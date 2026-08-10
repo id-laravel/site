@@ -2,6 +2,7 @@ import type { Handle } from 'remix/ui'
 
 import type { BlockNode, InlineNode, TableCell } from '../lib/markdown.ts'
 import { cx } from '../lib/cx.ts'
+import { CodeBlock } from './code-block.tsx'
 
 function Inline(handle: Handle<{ nodes: InlineNode[] }>) {
   return () => (
@@ -134,11 +135,8 @@ function Block(handle: Handle<{ node: BlockNode }>) {
       }
 
       case 'codeBlock':
-        return (
-          <pre data-lang={node.lang || undefined}>
-            <code>{node.code}</code>
-          </pre>
-        )
+        return <CodeBlock code={node.code} lang={node.lang} />
+
 
       case 'image':
         return node.missing ? (

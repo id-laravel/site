@@ -60,7 +60,75 @@ function initTableOfContents(): void {
   update()
 }
 
+async function writeToClipboard(text: string): Promise<boolean> {
+  try {
+    // Only available over HTTPS/localhost.
+    if (navigator.clipboard?.writeText) {
+      await navigator.clipboard.writeText(text)
+      return true
+    }
+  } catch {
+    // Permission denied or the document was not focused — fall through.
+  }
+
+  // Fallback for insecure origins and older browsers.
+  try {
+    let area = document.createElement('textarea')
+    area.value = text
+    area.setAttribute('readonly', '')
+    area.style.position = 'fixed'
+    area.style.opacity = '0'
+    document.body.appendChild(area)
+    area.select()
+    let ok = document.execCommand('copy')
+    document.body.removeChild(area)
+    return ok
+  } catch {
+    return false
+  }
+}
+
+function initCopyButtons(): void {
+  let timers = new WeakMap<HTMLElement, number>()
+
+  document.addEventListener('click', (event) => {
+    let button = closest(event.target, '[data-copy]')
+    if (!button) return
+
+    let code = button.closest('.code-block')?.querySelector('code')
+    if (!code) return
+
+    void writeToClipboard(code.textContent ?? '').then((ok) => {
+      let idle = button.querySelector<HTMLElement>('[data-copy-idle]')
+      let done = button.querySelector<HTMLElement>('[data-copy-done]')
+      if (!idle || !done) return
+
+      done.textContent = ok ? done.textContent : 'Gagal menyalin'
+
+      idle.classList.add('hidden')
+      idle.classList.remove('contents')
+      done.classList.remove('hidden')
+      done.classList.add('contents')
+      button.setAttribute('data-copied', '')
+
+      // Restart the timer if the button is clicked again mid-countdown.
+      window.clearTimeout(timers.get(button))
+      timers.set(
+        button,
+        window.setTimeout(() => {
+          idle.classList.remove('hidden')
+          idle.classList.add('contents')
+          done.classList.add('hidden')
+          done.classList.remove('contents')
+          button.removeAttribute('data-copied')
+        }, 2000),
+      )
+    })
+  })
+}
+
 export function initApp(): void {
   initDialogs()
   initTableOfContents()
+  initCopyButtons()
 }

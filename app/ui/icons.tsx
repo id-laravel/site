@@ -7,6 +7,47 @@ function cx(...classes: (string | undefined)[]): string {
   return classes.filter(Boolean).join(' ')
 }
 
+export function CopyIcon(handle: Handle<{ className?: string }>) {
+  return () => {
+    let { className } = handle.props
+
+    return (
+      <svg
+        viewBox="0 0 16 16"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.25"
+        aria-hidden="true"
+        className={cx(className, 'h-3.5 shrink-0')}
+      >
+        <rect x="5.5" y="5.5" width="9" height="9" rx="1.75" />
+        <path d="M10.5 3.25A1.75 1.75 0 0 0 8.75 1.5h-5A2.25 2.25 0 0 0 1.5 3.75v5c0 .966.784 1.75 1.75 1.75" />
+      </svg>
+    )
+  }
+}
+
+export function CheckIcon(handle: Handle<{ className?: string }>) {
+  return () => {
+    let { className } = handle.props
+
+    return (
+      <svg
+        viewBox="0 0 16 16"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.75"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        aria-hidden="true"
+        className={cx(className, 'h-3.5 shrink-0')}
+      >
+        <path d="m3 8.5 3.5 3.5L13 4.5" />
+      </svg>
+    )
+  }
+}
+
 export function ArticleIcon(handle: Handle<{ className?: string }>) {
   return () => {
   let { className } = handle.props
