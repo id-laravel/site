@@ -25,7 +25,7 @@ const OFFICIAL: Resource[] = [
 const INDONESIA: Resource[] = [
   {
     title: 'Laravolt',
-    description: 'Platform admin Laravel buatan Indonesia, lengkap dengan modul siap pakai.',
+    description: 'Platform admin untuk Laravel buatan Indonesia, lengkap dengan modul siap pakai.',
     href: 'https://github.com/laravolt/laravolt',
   },
   {

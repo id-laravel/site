@@ -19,8 +19,12 @@ export function Logo(handle: Handle<{ className?: string }>) {
   return () => (
     <span className={cx(handle.props.className, 'inline-flex items-center gap-2.5')}>
       <LogoMark className="h-7 w-7 shrink-0" />
+      {/* The wordmark must not be the bare "Laravel" mark: that would present
+          someone else's trademark as this site's own brand. Laravel's policy
+          also asks that "Laravel" not lead a project name, so "ID" stays in
+          front. See `trademark` in app/lib/site.ts. */}
       <span className="text-base font-semibold tracking-tight text-gray-950 dark:text-white">
-        Laravel
+        ID Laravel
       </span>
     </span>
   )

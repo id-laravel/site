@@ -1,7 +1,7 @@
 import type { Handle, RemixNode } from 'remix/ui'
 
 import { cx } from '../lib/cx.ts'
-import { navigation, site } from '../lib/site.ts'
+import { navigation, site, trademark } from '../lib/site.ts'
 import { IconButton } from './button.tsx'
 import { CloseIcon, MenuIcon } from './icons.tsx'
 import { Logo } from './logo.tsx'
@@ -131,9 +131,23 @@ function SiteFooter() {
       </div>
 
       <div className="border-t border-gray-950/5 dark:border-white/10">
-        <div className="mx-auto max-w-5xl px-4 py-6 text-xs/5 text-gray-500 sm:px-6">
-          {site.since} – {new Date().getFullYear()} {site.name}. Dibangun dengan Remix dan Tailwind
-          CSS.
+        <div className="mx-auto max-w-5xl space-y-2 px-4 py-6 text-xs/5 text-gray-500 sm:px-6">
+          <p>
+            {site.since} – {new Date().getFullYear()} {site.name}. Dibangun dengan Remix dan
+            Tailwind CSS.
+          </p>
+          <p>
+            {trademark.disclaimer} {trademark.notice}{' '}
+            <a
+              href={trademark.policyUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="underline underline-offset-2 hover:text-gray-700 dark:hover:text-gray-300"
+            >
+              Kebijakan merek dagang Laravel
+            </a>
+            .
+          </p>
         </div>
       </div>
     </footer>

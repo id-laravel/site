@@ -16,8 +16,11 @@ export function ConsultationCta(handle: Handle<{ compact?: boolean }>) {
       <h2 className="text-lg/7 font-medium tracking-tight text-gray-950 dark:text-white">
         Sedang membangun sistem informasi?
       </h2>
+      {/* Phrased so the commercial offer is not presented as a Laravel-branded
+          service: the team is the subject, and Laravel is named only as the
+          technology the work is built on. */}
       <p className="mt-3 max-w-xl text-sm/7 text-gray-600 dark:text-gray-400">
-        Tim di balik ID Laravel sudah lebih dari satu dekade membangun aplikasi berbasis Laravel
+        Tim yang merawat situs ini sudah lebih dari satu dekade membangun aplikasi di atas Laravel
         untuk institusi dan perusahaan di Indonesia. Ceritakan kebutuhan Anda — kami bantu petakan
         solusinya.
       </p>

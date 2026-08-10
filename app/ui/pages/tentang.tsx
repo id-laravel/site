@@ -1,6 +1,6 @@
 import type { Handle } from 'remix/ui'
 
-import { site } from '../../lib/site.ts'
+import { site, trademark } from '../../lib/site.ts'
 import { ConsultationCta } from '../cta.tsx'
 import { Container, SiteLayout } from '../site-layout.tsx'
 
@@ -43,6 +43,19 @@ export function TentangPage(handle: Handle<{
                 </li>
               ))}
             </ul>
+            <h2>Situs komunitas, bukan situs resmi</h2>
+            <p>
+              {trademark.disclaimer} Kami menulis <em>tentang</em> Laravel sebagai pengguna, bukan
+              atas nama pemilik mereknya. Untuk dokumentasi resmi, rilis, dan pengumuman, rujuklah
+              selalu ke <a href="https://laravel.com">laravel.com</a>.
+            </p>
+            <p>
+              {trademark.notice} Penggunaan nama tersebut di situs ini terbatas pada rujukan
+              deskriptif — menyebut Laravel dalam artikel dan menjelaskan bahwa sesuatu dibangun di
+              atasnya — sebagaimana diizinkan{' '}
+              <a href={trademark.policyUrl}>kebijakan merek dagang mereka</a>.
+            </p>
+
             <h2>Ikut menulis</h2>
             <p>
               Punya pengalaman yang layak dibagikan? Kirimkan tulisan lewat{' '}

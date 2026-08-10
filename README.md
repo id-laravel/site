@@ -102,6 +102,28 @@ Berkasnya sudah tidak ada. Rujukan tersebut ditandai dengan skema `missing://` d
 kotak bertanda "Gambar tidak lagi tersedia" beserta teks alternatifnya — supaya jelas ada ilustrasi
 yang hilang, bukan dihapus diam-diam. Mengganti gambar cukup dengan menyunting `src`-nya.
 
+## Merek Dagang
+
+Laravel dan logo Laravel adalah merek dagang Laravel Holdings Inc.
+
+ID Laravel adalah situs komunitas independen. Situs ini **tidak berafiliasi dengan, tidak
+disponsori, dan tidak didukung secara resmi** oleh Laravel Holdings Inc. Untuk dokumentasi
+resmi dan pengumuman rilis, rujuklah ke [laravel.com](https://laravel.com).
+
+Penggunaan nama Laravel di situs ini dibatasi pada hal yang diizinkan
+[kebijakan merek dagang mereka](https://laravel.com/legal/trademark): menyebut Laravel dalam
+artikel dan dokumentasi, serta menyatakan bahwa sesuatu dibangun di atas Laravel. Logo Laravel
+tidak dipakai di mana pun — logomark situs ini adalah monogram "ID" milik sendiri.
+
+Kebijakan tersebut juga meminta agar "Laravel" tidak menjadi kata pertama pada nama proyek;
+karena itu nama situs tetap "ID Laravel", bukan sebaliknya.
+
+> **Perlu ditindaklanjuti pemilik situs.** Kebijakan yang sama mengatur bahwa **nama domain yang
+> memuat "Laravel"** dan **penggunaan komersial atas nama Laravel** memerlukan izin tertulis.
+> Domain `id-laravel.com` dan halaman `/kontak` yang menawarkan jasa pengembangan masuk ke dua
+> kategori itu. Perubahan di repositori ini tidak menyelesaikannya — ajukan permohonan lisensi
+> melalui laravel.com/legal/trademark atau legal@laravel.com. Catatan ini bukan nasihat hukum.
+
 ## Lisensi
 
 Konten artikel milik masing-masing penulis.

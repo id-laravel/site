@@ -10,9 +10,9 @@ export function KontakPage() {
             Diskusi kebutuhan Anda
           </h1>
           <p className="mt-5 text-base/7 text-gray-600 dark:text-gray-400">
-            Tim di balik ID Laravel membangun sistem informasi berbasis Laravel untuk institusi dan
-            perusahaan di Indonesia. Kalau Anda sedang merencanakan sebuah sistem — atau mewarisi
-            aplikasi lama yang perlu dibenahi — ceritakan saja situasinya.
+            Tim yang merawat situs ini membangun sistem informasi di atas Laravel untuk institusi
+            dan perusahaan di Indonesia. Kalau Anda sedang merencanakan sebuah sistem — atau
+            mewarisi aplikasi lama yang perlu dibenahi — ceritakan saja situasinya.
           </p>
 
           <div className="mt-10 rounded-2xl bg-gray-950/2.5 p-6 outline outline-gray-950/5 sm:p-8 dark:bg-white/5 dark:outline-white/10">
@@ -37,8 +37,8 @@ export function KontakPage() {
               Yang biasa kami kerjakan
             </h2>
             <ul className="mt-4 space-y-3 text-sm/7 text-gray-600 dark:text-gray-400">
-              <li>Perancangan dan pembangunan sistem informasi internal berbasis Laravel.</li>
-              <li>Modernisasi dan migrasi aplikasi Laravel versi lama.</li>
+              <li>Perancangan dan pembangunan sistem informasi internal di atas Laravel.</li>
+              <li>Modernisasi dan migrasi aplikasi lama yang dibangun di atas Laravel.</li>
               <li>Integrasi antar sistem, penataan basis data, dan audit performa.</li>
               <li>Pendampingan tim pengembang internal.</li>
             </ul>
