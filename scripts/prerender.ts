@@ -64,7 +64,7 @@ async function main() {
   const server = spawn('node', ['--import', 'remix/node-tsx', 'server.ts'], {
     cwd: root,
     env: { ...process.env, NODE_ENV: 'production', PORT: String(port) },
-    stdio: 'ignore',
+    stdio: ['ignore', 'ignore', 'inherit'],
   })
 
   try {
@@ -108,8 +108,22 @@ async function main() {
       ['User-agent: *', 'Allow: /', '', `Sitemap: ${site.url}/sitemap.xml`, ''].join('\n'),
     )
 
-    // The old archive page folded into the home page.
-    writeFile('_redirects', ['/arsip / 301', '/arsip/ / 301', ''].join('\n'))
+    // Old Jigsaw URLs (from the live sitemap) and the archive page that folded
+    // into the home page. Keep these so inbound links and rankings carry over.
+    writeFile(
+      '_redirects',
+      [
+        '/arsip / 301',
+        '/arsip/ / 301',
+        '/about /tentang/ 301',
+        '/about/ /tentang/ 301',
+        '/contact /kontak/ 301',
+        '/contact/ /kontak/ 301',
+        '/blog/feed.atom /feed.atom 301',
+        '/post/categories/* / 301',
+        '',
+      ].join('\n'),
+    )
 
     // Modules keep their source extension (.ts); Pages would serve those as
     // video/mp2t and browsers refuse to run a module with that type.

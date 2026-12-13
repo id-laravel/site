@@ -49,7 +49,10 @@
   a {
     color: var(--color-gray-950);
     font-weight: var(--font-weight-semibold);
-    text-decoration: none;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+    text-decoration-color: --alpha(currentColor / 45%);
     background-image: linear-gradient(transparent 62%, var(--hl) 62%);
 
     @variant hover {

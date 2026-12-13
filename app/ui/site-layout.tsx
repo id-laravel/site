@@ -40,7 +40,7 @@ function SiteHeader(handle: Handle<{ currentPath?: string }>) {
                 aria-current={isCurrent(href) ? 'page' : undefined}
                 className={cx(
                   'text-base text-gray-700 hover:text-gray-950 dark:text-gray-300 dark:hover:text-white',
-                  'aria-[current=page]:font-semibold aria-[current=page]:text-gray-950 aria-[current=page]:underline aria-[current=page]:decoration-[var(--hl)] aria-[current=page]:decoration-4 aria-[current=page]:underline-offset-4 dark:aria-[current=page]:text-white',
+                  'aria-[current=page]:font-semibold aria-[current=page]:text-gray-950 aria-[current=page]:bg-[linear-gradient(transparent_62%,var(--hl)_62%)] dark:aria-[current=page]:text-white',
                 )}
               >
                 {label}
@@ -79,10 +79,10 @@ function MobileNavigation() {
       <div className="absolute inset-x-0 top-full z-50 border-b border-gray-950 bg-gray-50 px-4 pb-4 dark:border-white dark:bg-gray-950">
         <ul>
           {[...navigation, { label: 'Kontribusi', href: '/kontak/' }].map(({ label, href }) => (
-            <li key={href}>
+            <li key={href} className="border-t border-gray-950/10 first:border-t-0 dark:border-white/10">
               <a
                 href={href}
-                className="flex min-h-12 items-center border-t border-gray-950/10 text-lg font-medium text-gray-950 first:border-t-0 dark:border-white/10 dark:text-white"
+                className="flex min-h-12 items-center text-lg font-medium text-gray-950 dark:text-white"
               >
                 {label}
               </a>
@@ -114,22 +114,22 @@ function SiteFooter() {
           </p>
           <ul className="flex flex-wrap gap-x-6 font-mono text-xs text-gray-700 dark:text-gray-300">
             <li>
-              <a href="/kontak/" className="inline-flex min-h-9 items-center underline underline-offset-4">
+              <a href="/kontak/" className="inline-flex min-h-11 items-center underline sm:min-h-9 underline-offset-4">
                 Kirim tulisan
               </a>
             </li>
             <li>
-              <a href="/feed.atom" className="inline-flex min-h-9 items-center underline underline-offset-4">
+              <a href="/feed.atom" className="inline-flex min-h-11 items-center underline sm:min-h-9 underline-offset-4">
                 Atom feed
               </a>
             </li>
             <li>
-              <a href={site.github} className="inline-flex min-h-9 items-center underline underline-offset-4">
+              <a href={site.github} className="inline-flex min-h-11 items-center underline sm:min-h-9 underline-offset-4">
                 GitHub
               </a>
             </li>
             <li>
-              <a href={`mailto:${site.email}`} className="inline-flex min-h-9 items-center underline underline-offset-4">
+              <a href={`mailto:${site.email}`} className="inline-flex min-h-11 items-center underline sm:min-h-9 underline-offset-4">
                 Surel
               </a>
             </li>

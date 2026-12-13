@@ -8,7 +8,7 @@ export function CategoryPill(handle: Handle<{ slug: string }>) {
   return () => (
     <a
       href={categoryUrl(handle.props.slug)}
-      className="inline-flex min-h-8 items-center border border-gray-950/20 px-2.5 font-mono text-xs text-gray-700 hover:bg-[var(--hl)] hover:text-gray-950 dark:border-white/25 dark:text-gray-300 dark:hover:text-white"
+      className="inline-flex min-h-11 items-center sm:min-h-8 border border-gray-950/20 px-2.5 font-mono text-xs text-gray-700 hover:bg-[var(--hl)] hover:text-gray-950 dark:border-white/25 dark:text-gray-300 dark:hover:text-white"
     >
       {categoryName(handle.props.slug)}
     </a>

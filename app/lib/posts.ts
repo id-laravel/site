@@ -258,6 +258,7 @@ export function groupByYear(posts: Post[]): [string, Post[]][] {
  * release of each major (laravel/framework tags and release notes). It is the
  * version an article was written against, not something each article states.
  */
+// Tambahkan era baru di sini sebelum artikel pertama yang lebih baru dari L10 masuk.
 const LARAVEL_ERAS: { from: string; short: string; name: string }[] = [
   { from: '2023-02-14', short: 'L10', name: 'Laravel 10' },
   { from: '2022-02-08', short: 'L9', name: 'Laravel 9' },

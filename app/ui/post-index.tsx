@@ -64,7 +64,7 @@ export function PostIndex(handle: Handle<{ posts: Post[] }>) {
             </ul>
           </section>
         ))}
-        <p data-index-empty hidden className="border-t border-gray-950/10 py-10 text-lg/7 text-gray-700 dark:border-white/10 dark:text-gray-300">
+        <p data-index-empty hidden role="status" className="border-t border-gray-950/10 py-10 text-lg/7 text-gray-700 dark:border-white/10 dark:text-gray-300">
           Tidak ada catatan yang cocok. Coba kata lain, atau pilih salah satu kategori di atas.
         </p>
       </div>
@@ -87,7 +87,7 @@ export function IndexFilters(handle: Handle<{
     return (
       <div className="space-y-4">
         {search ? (
-          <label className="block">
+          <label className="block" data-index-search-wrap hidden>
             <span className="sr-only">Cari judul artikel</span>
             <input
               type="search"

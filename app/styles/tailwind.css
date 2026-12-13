@@ -67,8 +67,8 @@
   -webkit-box-decoration-break: clone;
   box-decoration-break: clone;
 }
-a:hover > .hl-target,
-a:focus-visible > .hl-target,
+a:hover .hl-target,
+a:focus-visible .hl-target,
 a:hover.hl-target,
 a:focus-visible.hl-target {
   background-size: 100% 100%;

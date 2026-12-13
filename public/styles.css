@@ -11,7 +11,6 @@
     --color-emerald-300: oklch(84.5% 0.143 164.978);
     --color-sky-300: oklch(82.8% 0.111 230.318);
     --color-blue-300: oklch(80.9% 0.105 251.813);
-    --color-blue-500: oklch(62.3% 0.214 259.815);
     --color-blue-700: oklch(48.8% 0.243 264.376);
     --color-violet-300: oklch(81.1% 0.111 293.571);
     --color-pink-300: oklch(82.3% 0.12 346.018);
@@ -389,12 +388,6 @@
   .h-lh {
     height: 1lh;
   }
-  .min-h-8 {
-    min-height: calc(var(--spacing) * 8);
-  }
-  .min-h-9 {
-    min-height: calc(var(--spacing) * 9);
-  }
   .min-h-11 {
     min-height: calc(var(--spacing) * 11);
   }
@@ -579,9 +572,6 @@
   .border-dashed {
     --tw-border-style: dashed;
     border-style: dashed;
-  }
-  .border-\[var\(--hl\)\] {
-    border-color: var(--hl);
   }
   .border-gray-950 {
     border-color: var(--color-gray-950);
@@ -964,6 +954,11 @@
   :is(.\*\:relative > *) {
     position: relative;
   }
+  @media (hover: hover) {
+    .group-hover\:text-gray-950:is(:where(.group):hover *) {
+      color: var(--color-gray-950);
+    }
+  }
   .placeholder\:text-gray-500::placeholder {
     color: var(--color-gray-500);
   }
@@ -1101,8 +1096,8 @@
   .focus\:outline-offset-2:focus {
     outline-offset: 2px;
   }
-  .focus\:outline-blue-500:focus {
-    outline-color: var(--color-blue-500);
+  .focus\:outline-gray-950:focus {
+    outline-color: var(--color-gray-950);
   }
   .focus\:outline-none:focus {
     --tw-outline-style: none;
@@ -1148,24 +1143,15 @@
   .aria-\[current\=page\]\:bg-\[var\(--hl\)\][aria-current="page"] {
     background-color: var(--hl);
   }
+  .aria-\[current\=page\]\:bg-\[linear-gradient\(transparent_62\%\,var\(--hl\)_62\%\)\][aria-current="page"] {
+    background-image: linear-gradient(transparent 62%,var(--hl) 62%);
+  }
   .aria-\[current\=page\]\:font-semibold[aria-current="page"] {
     --tw-font-weight: var(--font-weight-semibold);
     font-weight: var(--font-weight-semibold);
   }
   .aria-\[current\=page\]\:text-gray-950[aria-current="page"] {
     color: var(--color-gray-950);
-  }
-  .aria-\[current\=page\]\:underline[aria-current="page"] {
-    text-decoration-line: underline;
-  }
-  .aria-\[current\=page\]\:decoration-\[var\(--hl\)\][aria-current="page"] {
-    text-decoration-color: var(--hl);
-  }
-  .aria-\[current\=page\]\:decoration-4[aria-current="page"] {
-    text-decoration-thickness: 4px;
-  }
-  .aria-\[current\=page\]\:underline-offset-4[aria-current="page"] {
-    text-underline-offset: 4px;
   }
   @media (width < 48rem) {
     .max-md\:hidden {
@@ -1196,6 +1182,9 @@
     }
     .sm\:inline {
       display: inline;
+    }
+    .sm\:min-h-8 {
+      min-height: calc(var(--spacing) * 8);
     }
     .sm\:min-h-9 {
       min-height: calc(var(--spacing) * 9);
@@ -1378,6 +1367,11 @@
       outline-color: color-mix(in oklab, var(--color-white) 15%, transparent);
     }
   }
+  @media (hover: hover) {
+    .dark\:group-hover\:text-white:where(.dark, .dark *):is(:where(.group):hover *) {
+      color: var(--color-white);
+    }
+  }
   .dark\:placeholder\:text-gray-400:where(.dark, .dark *)::placeholder {
     color: var(--color-gray-400);
   }
@@ -1413,6 +1407,9 @@
         background-color: color-mix(in oklab, var(--color-white) 5%, transparent);
       }
     }
+  }
+  .dark\:focus\:outline-white:where(.dark, .dark *):focus {
+    outline-color: var(--color-white);
   }
   .dark\:focus-visible\:outline-white:where(.dark, .dark *):focus-visible {
     outline-color: var(--color-white);
@@ -1468,7 +1465,13 @@
   a {
     color: var(--color-gray-950);
     font-weight: var(--font-weight-semibold);
-    text-decoration: none;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+    text-decoration-color: currentColor;
+    @supports (color: color-mix(in lab, red, red)) {
+      text-decoration-color: color-mix(in oklab, currentColor 45%, transparent);
+    }
     background-image: linear-gradient(transparent 62%, var(--hl) 62%);
     &:hover {
       @media (hover: hover) {
@@ -1765,7 +1768,7 @@
   -webkit-box-decoration-break: clone;
   box-decoration-break: clone;
 }
-a:hover > .hl-target, a:focus-visible > .hl-target, a:hover.hl-target, a:focus-visible.hl-target {
+a:hover .hl-target, a:focus-visible .hl-target, a:hover.hl-target, a:focus-visible.hl-target {
   background-size: 100% 100%;
 }
 @media (prefers-reduced-motion: reduce) {

@@ -134,6 +134,9 @@ function normalize(text: string): string {
 
 // Filters the post index as you type. Rows carry a lowercase `data-search`.
 function initIndexSearch(): void {
+  // The search box only makes sense with JavaScript, so it ships hidden.
+  for (let wrap of document.querySelectorAll<HTMLElement>('[data-index-search-wrap]')) wrap.hidden = false
+
   document.addEventListener('input', (event) => {
     let input = event.target
     if (!(input instanceof HTMLInputElement) || !input.hasAttribute('data-index-search')) return

@@ -22,6 +22,7 @@ export function HomePage(handle: Handle<{
             </h1>
             <p
               data-index-count
+              aria-live="polite"
               className="font-mono text-xs text-gray-600 dark:text-gray-400"
             >
               {posts.length} catatan, {site.since}&ndash;{newest}

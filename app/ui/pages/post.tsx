@@ -47,7 +47,7 @@ export function PostPage(handle: Handle<{
                   </div>
                 ) : null}
 
-                <p className="mt-6 border-l-4 border-[var(--hl)] bg-gray-100 py-3 pr-4 pl-4 text-base/7 text-gray-800 dark:bg-white/5 dark:text-gray-200">
+                <p className="mt-6 border-l-4 border-gray-950 bg-gray-100 py-3 pr-4 pl-4 text-base/7 text-gray-800 dark:border-white dark:bg-white/5 dark:text-gray-200">
                   <strong className="font-semibold">Ditulis {formatDate(post.date)}.</strong>{' '}
                   {note}{' '}
                   <a
@@ -70,7 +70,7 @@ export function PostPage(handle: Handle<{
                   <ul className="space-y-1 pb-3 text-base/7 text-gray-800 dark:text-gray-200">
                     {headings.map((heading) => (
                       <li key={heading.id} className={heading.level === 3 ? 'pl-4' : ''}>
-                        <a href={`#${heading.id}`} className="inline-flex min-h-9 items-center underline underline-offset-4">
+                        <a href={`#${heading.id}`} className="inline-flex min-h-11 items-center underline underline-offset-4">
                           {heading.text}
                         </a>
                       </li>
@@ -90,16 +90,16 @@ export function PostPage(handle: Handle<{
               {previous || next ? (
                 <nav aria-label="Artikel lain" className="mt-12 grid gap-px bg-gray-950/15 sm:grid-cols-2 dark:bg-white/20">
                   {previous ? (
-                    <a href={postUrl(previous.slug)} className="block bg-gray-50 p-4 hover:bg-[var(--hl)] hover:text-gray-950 dark:bg-gray-950">
-                      <span className="font-mono text-xs text-gray-600 dark:text-gray-400">&larr; Lebih lama</span>
+                    <a href={postUrl(previous.slug)} className="group block bg-gray-50 p-4 hover:bg-[var(--hl)] hover:text-gray-950 dark:bg-gray-950">
+                      <span className="font-mono text-xs text-gray-600 group-hover:text-gray-950 dark:text-gray-400 dark:group-hover:text-white">&larr; Lebih lama</span>
                       <span className="mt-1 block text-base/6 font-medium text-gray-950 dark:text-white">{previous.title}</span>
                     </a>
                   ) : (
                     <div className="hidden bg-gray-50 sm:block dark:bg-gray-950" />
                   )}
                   {next ? (
-                    <a href={postUrl(next.slug)} className="block bg-gray-50 p-4 sm:text-right hover:bg-[var(--hl)] hover:text-gray-950 dark:bg-gray-950">
-                      <span className="font-mono text-xs text-gray-600 dark:text-gray-400">Lebih baru &rarr;</span>
+                    <a href={postUrl(next.slug)} className="group block bg-gray-50 p-4 sm:text-right hover:bg-[var(--hl)] hover:text-gray-950 dark:bg-gray-950">
+                      <span className="font-mono text-xs text-gray-600 group-hover:text-gray-950 dark:text-gray-400 dark:group-hover:text-white">Lebih baru &rarr;</span>
                       <span className="mt-1 block text-base/6 font-medium text-gray-950 dark:text-white">{next.title}</span>
                     </a>
                   ) : null}

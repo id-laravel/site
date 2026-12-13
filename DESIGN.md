@@ -19,12 +19,12 @@ Arah: **Buku catatan**. Situs ini dibaca seperti buku catatan teknis yang dirawa
 
 ## Warna
 - Kertas hangat `gray-50 #f6f2e8`, tinta `gray-950 #16150f`; skala `gray-*` Tailwind di-tint ulang di `app/styles/tailwind.css`, jadi semua kelas lama ikut.
-- Satu aksen: **stabilo** `--hl` (`#e4ee5e` terang, `#5d6a18` gelap). Hanya sebagai latar di belakang tinta (tautan, chip aktif, hover); tidak pernah warna teks.
+- Satu aksen: **stabilo** `--hl` (`#e4ee5e` terang, `#5d6a18` gelap). Hanya sebagai latar di belakang tinta (tautan, chip aktif, hover, penanda nav aktif); tidak pernah warna teks.
 - Dark mode: kanvas tinta, mengikuti preferensi sistem, bisa diganti manual (disimpan di localStorage, diterapkan sebelum paint).
 - Tidak memakai merah/logo Laravel. Logo situs = monogram "ID". Disclaimer merek dagang di footer tetap (`trademark` di `app/lib/site.ts`).
 
 ## Bentuk dan gerak
-- Sudut siku, garis tipis, tanpa bayangan dan kartu. Garis tinta penuh hanya untuk header, kotak cari, dan footer.
+- Sudut siku, garis tipis, tanpa bayangan dan kartu. Garis tinta tegas hanya untuk header, kotak cari, footer, dan blok ajakan berkontribusi.
 - Gerak hanya satu: stabilo menyapu judul/tautan saat hover/fokus (180ms), mati pada `prefers-reduced-motion`.
 - Target sentuh >= 44px di ponsel (baris indeks, chip, tombol).
 
