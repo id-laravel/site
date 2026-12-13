@@ -4,6 +4,12 @@ import type { BlockNode, InlineNode, TableCell } from '../lib/markdown.ts'
 import { cx } from '../lib/cx.ts'
 import { CodeBlock } from './code-block.tsx'
 
+// Internal page links in the Markdown (/post/slug) get the trailing slash the
+// exported pages are served at, so they do not bounce through a redirect.
+function internalHref(href: string): string {
+  return /^\/(post|kategori)\/[^/?#.]+$/.test(href) ? href + '/' : href
+}
+
 function Inline(handle: Handle<{ nodes: InlineNode[] }>) {
   return () => (
     <>
@@ -38,7 +44,7 @@ function Inline(handle: Handle<{ nodes: InlineNode[] }>) {
             return (
               <a
                 key={index}
-                href={node.href}
+                href={internalHref(node.href)}
                 title={node.title}
                 target={external ? '_blank' : undefined}
                 rel={external ? 'noopener noreferrer' : undefined}
@@ -66,7 +72,7 @@ function Inline(handle: Handle<{ nodes: InlineNode[] }>) {
  */
 function MissingImage(handle: Handle<{ alt: string }>) {
   return () => (
-    <span className="flex flex-col items-center gap-1 rounded-lg border border-dashed border-gray-950/15 bg-gray-950/2.5 px-4 py-6 text-center dark:border-white/15 dark:bg-white/5">
+    <span className="flex flex-col items-center gap-1 rounded-none border border-dashed border-gray-950/15 bg-gray-950/2.5 px-4 py-6 text-center dark:border-white/15 dark:bg-white/5">
       <span className="text-xs/5 font-medium text-gray-500">Gambar tidak lagi tersedia</span>
       {handle.props.alt ? (
         <span className="text-xs/5 text-gray-500 italic">{handle.props.alt}</span>
@@ -187,7 +193,7 @@ function Block(handle: Handle<{ node: BlockNode }>) {
 
       case 'embed':
         return (
-          <div className="aspect-video overflow-hidden rounded-lg">
+          <div className="aspect-video overflow-hidden rounded-none">
             <iframe
               src={node.src}
               title={node.title ?? 'Video'}

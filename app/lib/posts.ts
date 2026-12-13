@@ -106,7 +106,8 @@ async function loadAll(): Promise<LoadedPost[]> {
       let { meta, body } = parseFrontmatter(source)
       let blocks = parseMarkdown(body)
       let plain = toPlainText(blocks)
-      let title = meta.title ?? slug
+      // Some titles quote code with backticks; plain text reads better in lists and <title>.
+      let title = (meta.title ?? slug).replace(/`/g, '')
 
       let post: Post = {
         slug,
@@ -219,10 +220,60 @@ export function formatDate(date: string): string {
   return Number.isNaN(parsed.getTime()) ? date : DATE_FORMATTER.format(parsed)
 }
 
+// Pages are exported as `<path>/index.html`, which Cloudflare Pages serves at
+// the trailing-slash URL (the form the old Jigsaw site used). Link to that form
+// so no click goes through a redirect.
 export function postUrl(slug: string): string {
-  return `/post/${slug}`
+  return `/post/${slug}/`
 }
 
 export function categoryUrl(slug: string): string {
-  return `/kategori/${slug}`
+  return `/kategori/${slug}/`
+}
+
+const MONTHS_SHORT = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des']
+
+/** `2015-04-07` -> `7 Apr`. Deterministic, so server and client agree. */
+export function formatDayMonth(date: string): string {
+  let [, month, day] = date.split('-')
+  let index = Number(month) - 1
+  if (!day || index < 0 || index > 11) return date
+  return `${Number(day)} ${MONTHS_SHORT[index]}`
+}
+
+/** Posts grouped by year, keeping the input (newest-first) order. */
+export function groupByYear(posts: Post[]): [string, Post[]][] {
+  let groups = new Map<string, Post[]>()
+  for (let post of posts) {
+    let year = post.date.slice(0, 4)
+    let list = groups.get(year) ?? []
+    list.push(post)
+    groups.set(year, list)
+  }
+  return [...groups.entries()]
+}
+
+/**
+ * Which Laravel major was current on a given date. Boundaries are the first
+ * release of each major (laravel/framework tags and release notes). It is the
+ * version an article was written against, not something each article states.
+ */
+const LARAVEL_ERAS: { from: string; short: string; name: string }[] = [
+  { from: '2023-02-14', short: 'L10', name: 'Laravel 10' },
+  { from: '2022-02-08', short: 'L9', name: 'Laravel 9' },
+  { from: '2020-09-08', short: 'L8', name: 'Laravel 8' },
+  { from: '2020-03-03', short: 'L7', name: 'Laravel 7' },
+  { from: '2019-09-03', short: 'L6', name: 'Laravel 6' },
+  { from: '2015-02-04', short: 'L5', name: 'Laravel 5' },
+  { from: '0000-00-00', short: 'L4', name: 'Laravel 4' },
+]
+
+export function laravelEra(date: string): { short: string; name: string } {
+  return LARAVEL_ERAS.find((era) => date >= era.from) ?? LARAVEL_ERAS[LARAVEL_ERAS.length - 1]!
+}
+
+/** Sentence shown under the title of every article about its age. */
+export function eraNote(date: string): string {
+  let era = laravelEra(date)
+  return `Saat itu ${era.name} adalah versi terbaru, jadi langkah, nama kelas, atau perintah di bawah bisa sudah berubah.`
 }

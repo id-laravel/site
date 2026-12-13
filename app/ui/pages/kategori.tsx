@@ -1,20 +1,24 @@
 import type { Handle } from 'remix/ui'
 
 import type { Category, Post } from '../../lib/posts.ts'
-import { ContributeCta } from '../cta.tsx'
-import { PostList } from '../post-card.tsx'
+import { IndexFilters, PostIndex } from '../post-index.tsx'
 import { Container, SiteLayout } from '../site-layout.tsx'
 
-export function KategoriPage(handle: Handle<{ category: Category; posts: Post[] }>) {
+export function KategoriPage(handle: Handle<{
+  category: Category
+  posts: Post[]
+  categories: (Category & { count: number })[]
+  total: number
+}>) {
   return () => {
-    let { category, posts } = handle.props
+    let { category, posts, categories, total } = handle.props
 
     return (
-      <SiteLayout currentPath="/arsip">
-        <Container className="py-16">
-          <nav className="text-sm/6 text-gray-500">
-            <a href="/arsip" className="hover:text-gray-950 dark:hover:text-white">
-              Artikel
+      <SiteLayout currentPath="/">
+        <Container className="pt-8 pb-12 sm:pt-10">
+          <nav aria-label="Jejak" className="font-mono text-xs text-gray-600 dark:text-gray-400">
+            <a href="/" className="underline underline-offset-4">
+              Semua catatan
             </a>
             <span className="mx-2" aria-hidden="true">
               /
@@ -22,20 +26,29 @@ export function KategoriPage(handle: Handle<{ category: Category; posts: Post[] 
             <span className="text-gray-950 dark:text-white">{category.name}</span>
           </nav>
 
-          <h1 className="mt-4 text-3xl/10 font-normal tracking-tight text-gray-950 dark:text-white">
-            {category.name}
-          </h1>
-          <p className="mt-4 max-w-2xl text-base/7 text-gray-600 dark:text-gray-400">
+          <div className="mt-3 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
+            <h1 className="text-2xl/8 font-semibold tracking-[-0.01em] text-gray-950 dark:text-white">
+              {category.name}
+            </h1>
+            <p className="font-mono text-xs text-gray-600 dark:text-gray-400">
+              {posts.length} catatan
+            </p>
+          </div>
+          <p className="mt-2 max-w-2xl text-base/7 text-gray-700 dark:text-gray-300">
             {category.description}
           </p>
-          <p className="mt-2 text-sm/6 text-gray-500">{posts.length} artikel</p>
 
-          <div className="mt-12 border-t border-gray-950/5 pt-8 dark:border-white/10">
-            <PostList posts={posts} />
+          <div className="mt-5">
+            <IndexFilters
+              categories={categories}
+              total={total}
+              currentSlug={category.slug}
+              search={false}
+            />
           </div>
 
-          <div className="mt-20">
-            <ContributeCta />
+          <div className="mt-6">
+            <PostIndex posts={posts} />
           </div>
         </Container>
       </SiteLayout>

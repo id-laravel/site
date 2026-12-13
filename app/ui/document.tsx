@@ -16,7 +16,7 @@ export function Document(handle: Handle<{
     let { title, description, canonical, type = 'website', children } = handle.props
 
     return (
-      <html lang={site.locale} className="scroll-pt-24 font-sans antialiased dark:bg-gray-950">
+      <html lang={site.locale} className="scroll-pt-24 bg-gray-50 font-sans antialiased dark:bg-gray-950">
         <head>
           <meta charSet="utf-8" />
           <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -38,10 +38,20 @@ export function Document(handle: Handle<{
             title={`${site.name} Atom Feed`}
             href="/feed.atom"
           />
+          <meta name="theme-color" content="#f6f2e8" />
+          {/* Apply the saved theme before first paint so dark mode does not flash. */}
+          <script>{`(function(){try{var s=localStorage.getItem('theme');var d=s?s==='dark':matchMedia('(prefers-color-scheme: dark)').matches;document.documentElement.classList.toggle('dark',d)}catch(e){}})()`}</script>
+          <link
+            rel="preload"
+            href="/fonts/newsreader-latin-wght-normal.woff2"
+            as="font"
+            type="font/woff2"
+            crossOrigin="anonymous"
+          />
           <link rel="stylesheet" href="/styles.css" />
           <script type="module" src={routes.assets.href({ path: 'app/assets/entry.ts' })} />
         </head>
-        <body className="bg-white text-gray-950 dark:bg-gray-950 dark:text-white">
+        <body className="bg-gray-50 text-gray-950 dark:bg-gray-950 dark:text-white">
           <div className="isolate">{children}</div>
         </body>
       </html>
