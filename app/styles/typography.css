@@ -1,10 +1,10 @@
 .prose {
-  color: var(--color-gray-700);
-  font-size: var(--text-sm);
-  line-height: --spacing(7);
+  color: var(--color-gray-800);
+  font-size: 1.1875rem;
+  line-height: 1.75;
 
   @variant dark {
-    color: var(--color-gray-400);
+    color: var(--color-gray-300);
   }
 
   * + * {
@@ -31,18 +31,18 @@
   }
 
   h2 {
-    font-size: var(--text-xl);
-    line-height: --spacing(7);
-    letter-spacing: -0.025em;
-    font-weight: var(--font-weight-medium);
-    margin-top: --spacing(15);
+    font-size: var(--text-2xl);
+    line-height: --spacing(8);
+    letter-spacing: -0.02em;
+    font-weight: var(--font-weight-semibold);
+    margin-top: --spacing(14);
   }
 
   h3 {
-    font-size: var(--text-lg);
+    font-size: var(--text-xl);
     line-height: --spacing(7);
-    letter-spacing: -0.025em;
-    font-weight: var(--font-weight-medium);
+    letter-spacing: -0.015em;
+    font-weight: var(--font-weight-semibold);
     margin-top: --spacing(10);
   }
 
@@ -50,20 +50,17 @@
     color: var(--color-gray-950);
     font-weight: var(--font-weight-semibold);
     text-decoration: underline;
+    text-decoration-thickness: 1px;
     text-underline-offset: 3px;
-    text-decoration-color: --alpha(var(--color-gray-950) / 25%);
+    text-decoration-color: --alpha(currentColor / 45%);
+    background-image: linear-gradient(transparent 62%, var(--hl) 62%);
 
     @variant hover {
-      text-decoration-color: --alpha(var(--color-gray-950) / 50%);
+      background-image: linear-gradient(transparent 0%, var(--hl) 0%);
     }
 
     @variant dark {
       color: var(--color-white);
-      text-decoration-color: --alpha(var(--color-white) / 25%);
-
-      @variant hover {
-        text-decoration-color: --alpha(var(--color-white) / 50%);
-      }
     }
   }
 
@@ -102,7 +99,7 @@
   }
 
   pre {
-    border-radius: var(--radius-lg);
+    border-radius: var(--radius-sm);
     padding: --spacing(3) --spacing(4);
     overflow-x: auto;
     background-color: var(--color-gray-900);
@@ -157,7 +154,7 @@
   .code-block__lang {
     font-size: var(--text-xs);
     line-height: var(--text-xs--line-height);
-    color: --alpha(var(--color-white) / 40%);
+    color: --alpha(var(--color-white) / 70%);
     user-select: none;
 
     /* Hidden on narrow screens so it never crowds the copy button. */
@@ -307,18 +304,22 @@
   }
 
   code:where(:not(pre > code)) {
-    font-size: var(--text-sm);
-    line-height: var(--text-sm--line-height);
+    font-family: var(--font-mono);
+    font-size: 0.82em;
+    line-height: 1;
     font-weight: var(--font-weight-medium);
+    background-color: var(--color-gray-200);
+    padding: 0.15em 0.35em;
     color: var(--color-gray-950);
 
     @variant dark {
       color: var(--color-white);
+      background-color: --alpha(var(--color-white) / 12%);
     }
 
     &::before,
     &::after {
-      content: '`';
+      content: none;
     }
   }
 }

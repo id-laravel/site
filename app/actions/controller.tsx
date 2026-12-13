@@ -16,7 +16,6 @@ import {
 import { site } from '../lib/site.ts'
 import { routes } from '../routes.ts'
 import { Document } from '../ui/document.tsx'
-import { ArsipPage } from '../ui/pages/arsip.tsx'
 import { CeritaDeveloperPage } from '../ui/pages/cerita-developer.tsx'
 import { HomePage } from '../ui/pages/home.tsx'
 import { KategoriPage } from '../ui/pages/kategori.tsx'
@@ -37,23 +36,19 @@ export default createController(routes, {
       let [posts, categories] = await Promise.all([getPosts(), getCategoriesWithCounts()])
 
       return context.render(
-        <Document title={`${site.name} — ${site.tagline}`} description={site.description}>
-          <HomePage posts={posts.slice(0, 10)} categories={categories} total={posts.length} />
+        <Document
+          title={`${site.name} — ${site.tagline}`}
+          description={site.description}
+          canonical={`${site.url}/`}
+        >
+          <HomePage posts={posts} categories={categories} />
         </Document>,
       )
     },
 
-    async arsip(context) {
-      let [posts, categories] = await Promise.all([getPosts(), getCategoriesWithCounts()])
-
-      return context.render(
-        <Document
-          title={`Semua artikel — ${site.name}`}
-          description={`Arsip lengkap ${posts.length} artikel Laravel berbahasa Indonesia.`}
-        >
-          <ArsipPage posts={posts} categories={categories} />
-        </Document>,
-      )
+    // The index now lives at the home page.
+    arsip() {
+      return Response.redirect(`${site.url}/`, 301)
     },
 
     async post(context) {
@@ -88,13 +83,20 @@ export default createController(routes, {
       let posts = await getPostsByCategory(category.slug)
       if (posts.length === 0) return notFound()
 
+      let [categories, everything] = await Promise.all([getCategoriesWithCounts(), getPosts()])
+
       return context.render(
         <Document
           title={`${category.name} — ${site.name}`}
           description={category.description}
           canonical={`${site.url}${categoryUrl(category.slug)}`}
         >
-          <KategoriPage category={category} posts={posts} />
+          <KategoriPage
+            category={category}
+            posts={posts}
+            categories={categories}
+            total={everything.length}
+          />
         </Document>,
       )
     },
@@ -106,6 +108,7 @@ export default createController(routes, {
         <Document
           title={`Tentang — ${site.name}`}
           description={`Sejarah dan kontributor di balik ${site.name}.`}
+          canonical={`${site.url}/tentang/`}
         >
           <TentangPage authors={authors} total={posts.length} />
         </Document>,
@@ -117,6 +120,7 @@ export default createController(routes, {
         <Document
           title={`Kontak & kontribusi — ${site.name}`}
           description="Cara mengirim tulisan, mengoreksi artikel, dan menghubungi pengelola situs."
+          canonical={`${site.url}/kontak/`}
         >
           <KontakPage />
         </Document>,
@@ -128,6 +132,7 @@ export default createController(routes, {
         <Document
           title={`Sumber belajar — ${site.name}`}
           description="Rujukan pilihan untuk belajar Laravel dan PHP."
+          canonical={`${site.url}/sumber-belajar/`}
         >
           <SumberBelajarPage />
         </Document>,
@@ -139,6 +144,7 @@ export default createController(routes, {
         <Document
           title={`Cerita developer — ${site.name}`}
           description="Wawancara dengan developer Indonesia yang membangun dengan Laravel."
+          canonical={`${site.url}/cerita-developer/`}
         >
           <CeritaDeveloperPage />
         </Document>,
@@ -194,11 +200,10 @@ export default createController(routes, {
 
       let urls = [
         '/',
-        '/arsip',
-        '/sumber-belajar',
-        '/cerita-developer',
-        '/tentang',
-        '/kontak',
+        '/sumber-belajar/',
+        '/cerita-developer/',
+        '/tentang/',
+        '/kontak/',
         ...categories.map((category) => categoryUrl(category.slug)),
         ...posts.map((post) => postUrl(post.slug)),
       ]

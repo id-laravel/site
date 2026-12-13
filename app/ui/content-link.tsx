@@ -28,7 +28,7 @@ export function ContentLink(handle: Handle<{
     <div className="flow-root">
       <a
         href={href}
-        className="-mx-3 -my-2 flex gap-3 rounded-xl px-3 py-2 text-sm/7 hover:bg-gray-950/4 dark:hover:bg-white/5"
+        className="-mx-3 -my-2 flex gap-3 rounded-none px-3 py-2 text-sm/7 hover:bg-gray-950/4 dark:hover:bg-white/5"
       >
         <div className="flex h-lh shrink items-center">
           {type === 'article' && (

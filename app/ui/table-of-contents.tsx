@@ -10,8 +10,8 @@ export function TableOfContents(handle: Handle<{ headings: Heading[] }>) {
 
   return (
     <nav data-toc>
-      <h2 className="text-sm/6 font-semibold text-gray-950 dark:text-white">Daftar isi</h2>
-      <ul className="mt-3 flex flex-col gap-3 border-l border-gray-950/10 text-sm/6 text-gray-700 dark:border-white/10 dark:text-gray-400">
+      <h2 className="font-mono text-xs text-gray-600 dark:text-gray-400">Daftar isi</h2>
+      <ul className="mt-3 flex flex-col gap-3 border-l border-gray-950/20 text-sm/6 text-gray-700 dark:border-white/25 dark:text-gray-300">
         {headings.map((heading) => (
           <li
             key={heading.id}

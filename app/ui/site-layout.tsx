@@ -2,46 +2,67 @@ import type { Handle, RemixNode } from 'remix/ui'
 
 import { cx } from '../lib/cx.ts'
 import { navigation, site, trademark } from '../lib/site.ts'
-import { IconButton } from './button.tsx'
-import { CloseIcon, MenuIcon } from './icons.tsx'
 import { Logo } from './logo.tsx'
+
+function ThemeToggle() {
+  return () => (
+    <button
+      type="button"
+      data-theme-toggle
+      className="inline-flex min-h-11 items-center px-1 font-mono text-xs text-gray-700 hover:text-gray-950 sm:min-h-9 dark:text-gray-300 dark:hover:text-white"
+    >
+      <span className="dark:hidden">Mode gelap</span>
+      <span className="hidden dark:inline">Mode terang</span>
+    </button>
+  )
+}
 
 function SiteHeader(handle: Handle<{ currentPath?: string }>) {
   return () => {
     let { currentPath } = handle.props
+    let isCurrent = (href: string) =>
+      href === '/'
+        ? currentPath === '/'
+        : Boolean(currentPath?.startsWith(href.replace(/\/+$/, '')))
 
     return (
-      <header className="sticky top-0 z-30 border-b border-gray-950/5 bg-white/85 backdrop-blur-md dark:border-white/10 dark:bg-gray-950/85">
-        <div className="mx-auto flex max-w-5xl items-center justify-between gap-x-6 px-4 py-3.5 sm:px-6">
-          <a href="/" aria-label={`${site.name} — beranda`}>
+      <header className="sticky top-0 z-30 h-14 border-b border-gray-950 bg-gray-50/95 backdrop-blur-sm dark:border-white dark:bg-gray-950/95">
+        <div className="mx-auto flex h-full max-w-5xl items-center justify-between gap-x-6 px-4 sm:px-6">
+          <a href="/" aria-label={`${site.name}, beranda`} className="shrink-0">
             <Logo />
           </a>
 
-          <nav className="flex items-center gap-x-6 text-sm/6 max-md:hidden">
+          <nav aria-label="Utama" className="flex items-center gap-x-6 max-md:hidden">
             {navigation.map(({ label, href }) => (
               <a
                 key={href}
                 href={href}
-                aria-current={currentPath?.startsWith(href) ? 'page' : undefined}
+                aria-current={isCurrent(href) ? 'page' : undefined}
                 className={cx(
-                  'text-gray-600 hover:text-gray-950 dark:text-gray-400 dark:hover:text-white',
-                  'aria-[current=page]:font-medium aria-[current=page]:text-gray-950 dark:aria-[current=page]:text-white',
+                  'text-base text-gray-700 hover:text-gray-950 dark:text-gray-300 dark:hover:text-white',
+                  'aria-[current=page]:font-semibold aria-[current=page]:text-gray-950 aria-[current=page]:bg-[linear-gradient(transparent_62%,var(--hl)_62%)] dark:aria-[current=page]:text-white',
                 )}
               >
                 {label}
               </a>
             ))}
             <a
-              href="/kontak"
-              className="rounded-full bg-gray-950 px-3.5 py-1 text-sm/6 font-semibold text-white hover:bg-gray-800 dark:bg-white dark:text-gray-950 dark:hover:bg-gray-200"
+              href="/kontak/"
+              className="hl-target text-base font-semibold text-gray-950 dark:text-white"
             >
               Kontribusi
             </a>
+            <ThemeToggle />
           </nav>
 
-          <IconButton className="md:hidden" data-dialog-open="#site-nav">
-            <MenuIcon className="fill-gray-950 dark:fill-white" />
-          </IconButton>
+          <button
+            type="button"
+            data-dialog-open="#site-nav"
+            aria-label="Buka menu"
+            className="inline-flex min-h-11 items-center border border-gray-950 px-3 font-mono text-xs text-gray-950 md:hidden dark:border-white dark:text-white"
+          >
+            Menu
+          </button>
         </div>
 
         <MobileNavigation />
@@ -50,35 +71,33 @@ function SiteHeader(handle: Handle<{ currentPath?: string }>) {
   }
 }
 
-// Uses the same data-dialog hooks the template wires up in app.ts.
+// Uses the same data-dialog hooks wired up in app.ts.
 function MobileNavigation() {
   return () => (
     <div data-dialog id="site-nav" className="hidden md:hidden">
-      <div className="fixed inset-0 z-40 bg-gray-950/25" data-dialog-backdrop />
-      <div data-dialog-backdrop className="fixed inset-0 z-40 flex justify-end pl-11">
-        <div className="w-full max-w-2xs bg-white px-4 py-5 ring ring-gray-950/10 sm:px-6 dark:bg-gray-950 dark:ring-white/10">
-          <div className="flex justify-end">
-            <IconButton data-dialog-close>
-              <CloseIcon className="stroke-gray-950 dark:stroke-white" />
-            </IconButton>
-          </div>
-          <div className="mt-4 flex flex-col gap-y-1">
-            {navigation.map(({ label, href }) => (
+      <div data-dialog-backdrop className="fixed inset-0 top-14 z-40 bg-gray-950/40" />
+      <div className="absolute inset-x-0 top-full z-50 border-b border-gray-950 bg-gray-50 px-4 pb-4 dark:border-white dark:bg-gray-950">
+        <ul>
+          {[...navigation, { label: 'Kontribusi', href: '/kontak/' }].map(({ label, href }) => (
+            <li key={href} className="border-t border-gray-950/10 first:border-t-0 dark:border-white/10">
               <a
-                key={href}
                 href={href}
-                className="rounded-md px-3 py-1.5 text-base/7 font-medium text-gray-950 hover:bg-gray-950/5 dark:text-white dark:hover:bg-white/5"
+                className="flex min-h-12 items-center text-lg font-medium text-gray-950 dark:text-white"
               >
                 {label}
               </a>
-            ))}
-            <a
-              href="/kontak"
-              className="mt-3 rounded-full bg-gray-950 px-3.5 py-1.5 text-center text-sm/6 font-semibold text-white dark:bg-white dark:text-gray-950"
-            >
-              Kontribusi
-            </a>
-          </div>
+            </li>
+          ))}
+        </ul>
+        <div className="flex justify-between pt-2">
+          <ThemeToggle />
+          <button
+            type="button"
+            data-dialog-close
+            className="inline-flex min-h-11 items-center px-1 font-mono text-xs text-gray-700 dark:text-gray-300"
+          >
+            Tutup
+          </button>
         </div>
       </div>
     </div>
@@ -87,67 +106,47 @@ function MobileNavigation() {
 
 function SiteFooter() {
   return () => (
-    <footer className="mt-24 border-t border-gray-950/5 dark:border-white/10">
-      <div className="mx-auto grid max-w-5xl gap-10 px-4 py-14 sm:grid-cols-3 sm:px-6">
-        <div>
-          <Logo />
-          <p className="mt-4 max-w-xs text-sm/6 text-gray-600 dark:text-gray-400">
-            {site.description}
+    <footer className="mt-20 border-t border-gray-950 dark:border-white">
+      <div className="mx-auto max-w-5xl space-y-4 px-4 py-8 sm:px-6">
+        <div className="flex flex-wrap items-baseline justify-between gap-x-8 gap-y-3">
+          <p className="text-base text-gray-950 dark:text-white">
+            <span className="font-semibold">{site.name}</span>, komunitas sejak {site.since}.
           </p>
-        </div>
-
-        <div>
-          <h2 className="text-sm/6 font-semibold text-gray-950 dark:text-white">Jelajahi</h2>
-          <ul className="mt-3 space-y-2 text-sm/6 text-gray-600 dark:text-gray-400">
-            {navigation.map(({ label, href }) => (
-              <li key={href}>
-                <a href={href} className="hover:text-gray-950 dark:hover:text-white">
-                  {label}
-                </a>
-              </li>
-            ))}
+          <ul className="flex flex-wrap gap-x-6 font-mono text-xs text-gray-700 dark:text-gray-300">
             <li>
-              <a href={site.github} className="hover:text-gray-950 dark:hover:text-white">
+              <a href="/kontak/" className="inline-flex min-h-11 items-center underline sm:min-h-9 underline-offset-4">
+                Kirim tulisan
+              </a>
+            </li>
+            <li>
+              <a href="/feed.atom" className="inline-flex min-h-11 items-center underline sm:min-h-9 underline-offset-4">
+                Atom feed
+              </a>
+            </li>
+            <li>
+              <a href={site.github} className="inline-flex min-h-11 items-center underline sm:min-h-9 underline-offset-4">
                 GitHub
+              </a>
+            </li>
+            <li>
+              <a href={`mailto:${site.email}`} className="inline-flex min-h-11 items-center underline sm:min-h-9 underline-offset-4">
+                Surel
               </a>
             </li>
           </ul>
         </div>
-
-        <div>
-          <h2 className="text-sm/6 font-semibold text-gray-950 dark:text-white">Kontak</h2>
-          <p className="mt-3 text-sm/6 text-gray-600 dark:text-gray-400">
-            Kritik, saran, koreksi artikel, atau naskah yang ingin diterbitkan bisa dikirim ke{' '}
-            <a
-              href={`mailto:${site.email}`}
-              className="font-medium text-gray-950 underline underline-offset-4 dark:text-white"
-            >
-              {site.email}
-            </a>
-            .
-          </p>
-        </div>
-      </div>
-
-      <div className="border-t border-gray-950/5 dark:border-white/10">
-        <div className="mx-auto max-w-5xl space-y-2 px-4 py-6 text-xs/5 text-gray-500 sm:px-6">
-          <p>
-            {site.since} – {new Date().getFullYear()} {site.name}. Dibangun dengan Remix dan
-            Tailwind CSS.
-          </p>
-          <p>
-            {trademark.disclaimer} {trademark.notice}{' '}
-            <a
-              href={trademark.policyUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="underline underline-offset-2 hover:text-gray-700 dark:hover:text-gray-300"
-            >
-              Kebijakan merek dagang Laravel
-            </a>
-            .
-          </p>
-        </div>
+        <p className="max-w-3xl text-xs/5 text-gray-600 dark:text-gray-400">
+          {trademark.disclaimer} {trademark.notice}{' '}
+          <a
+            href={trademark.policyUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="underline underline-offset-2"
+          >
+            Kebijakan merek dagang Laravel
+          </a>
+          .
+        </p>
       </div>
     </footer>
   )
@@ -156,8 +155,16 @@ function SiteFooter() {
 export function SiteLayout(handle: Handle<{ currentPath?: string; children: RemixNode }>) {
   return () => (
     <div className="flex min-h-screen flex-col">
+      <a
+        href="#isi"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:bg-gray-950 focus:px-3 focus:py-2 focus:text-gray-50"
+      >
+        Lompat ke isi
+      </a>
       <SiteHeader currentPath={handle.props.currentPath} />
-      <main className="flex-auto">{handle.props.children}</main>
+      <main id="isi" className="flex-auto">
+        {handle.props.children}
+      </main>
       <SiteFooter />
     </div>
   )

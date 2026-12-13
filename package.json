@@ -6,7 +6,9 @@
     "dev": "NODE_ENV=development node --watch --import remix/node-tsx server.ts",
     "start": "NODE_ENV=production node --import remix/node-tsx server.ts",
     "typecheck": "tsc --noEmit",
-    "css": "tailwindcss -i app/styles/tailwind.css -o public/styles.css"
+    "css": "tailwindcss -i app/styles/tailwind.css -o public/styles.css",
+    "prerender": "NODE_ENV=production node --import remix/node-tsx scripts/prerender.ts",
+    "build": "npm run css && npm run prerender"
   },
   "engines": {
     "node": ">=24.3.0"

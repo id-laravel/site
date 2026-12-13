@@ -20,7 +20,7 @@ export function Button(handle: Handle<{
       type={type}
       className={cx(
         className,
-        'rounded-full bg-gray-950 px-3.5 py-2 text-sm/6 font-semibold text-white hover:bg-gray-800 focus:outline-2 focus:outline-offset-2 focus:outline-blue-500 dark:bg-gray-700 dark:hover:bg-gray-600',
+        'rounded-none bg-gray-950 px-3.5 py-2.5 text-sm/6 font-semibold text-white hover:bg-gray-800 focus:outline-2 focus:outline-offset-2 focus:outline-gray-950 dark:focus:outline-white dark:bg-gray-700 dark:hover:bg-gray-600',
       )}
     >
       {children}

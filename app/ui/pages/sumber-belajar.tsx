@@ -39,7 +39,7 @@ export function SumberBelajarPage() {
   return () => (
     <SiteLayout currentPath="/sumber-belajar">
       <Container className="py-16">
-        <h1 className="text-3xl/10 font-normal tracking-tight text-gray-950 dark:text-white">
+        <h1 className="text-3xl/10 font-semibold tracking-[-0.01em] text-gray-950 dark:text-white">
           Sumber belajar
         </h1>
         <p className="mt-4 max-w-2xl text-base/7 text-gray-600 dark:text-gray-400">

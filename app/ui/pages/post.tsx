@@ -1,10 +1,10 @@
 import type { Handle } from 'remix/ui'
 
 import type { BlockNode, Heading } from '../../lib/markdown.ts'
-import { formatDate, postUrl, type Post } from '../../lib/posts.ts'
+import { eraNote, formatDate, postUrl, type Post } from '../../lib/posts.ts'
 import { ContributeCta } from '../cta.tsx'
 import { Markdown } from '../markdown.tsx'
-import { CategoryPill } from '../post-card.tsx'
+import { CategoryPill, PostMeta } from '../post-card.tsx'
 import { SiteLayout } from '../site-layout.tsx'
 import { TableOfContents } from '../table-of-contents.tsx'
 
@@ -18,22 +18,24 @@ export function PostPage(handle: Handle<{
 }>) {
   return () => {
     let { post, content, headings, previous, next, related } = handle.props
+    let note = eraNote(post.date)
 
     return (
-      <SiteLayout>
-        <div className="mx-auto max-w-5xl px-4 py-12 sm:px-6 sm:py-16">
-          <div className="lg:grid lg:grid-cols-[minmax(0,1fr)_14rem] lg:gap-x-12">
+      <SiteLayout currentPath="/">
+        <div className="mx-auto max-w-5xl px-4 pt-8 pb-4 sm:px-6 sm:pt-10">
+          <a
+            href="/"
+            className="inline-flex min-h-11 items-center font-mono text-xs text-gray-700 underline underline-offset-4 dark:text-gray-300"
+          >
+            &larr; Semua catatan
+          </a>
+
+          <div className="mt-2 xl:grid xl:grid-cols-[minmax(0,42rem)_14rem] xl:justify-between xl:gap-x-12">
             <article className="min-w-0">
               <header>
-                <div className="flex flex-wrap items-center gap-x-2 text-sm/6 text-gray-500">
-                  <time dateTime={post.date}>{formatDate(post.date)}</time>
-                  <span aria-hidden="true">&middot;</span>
-                  <span>{post.author}</span>
-                  <span aria-hidden="true">&middot;</span>
-                  <span>{post.readingMinutes} menit baca</span>
-                </div>
+                <PostMeta post={post} />
 
-                <h1 className="mt-3 text-3xl/10 font-normal tracking-tight text-balance text-gray-950 dark:text-white">
+                <h1 className="mt-3 text-3xl/10 font-semibold tracking-tight text-balance text-gray-950 sm:text-4xl/11 dark:text-white">
                   {post.title}
                 </h1>
 
@@ -44,12 +46,40 @@ export function PostPage(handle: Handle<{
                     ))}
                   </div>
                 ) : null}
+
+                <p className="mt-6 border-l-4 border-gray-950 bg-gray-100 py-3 pr-4 pl-4 text-base/7 text-gray-800 dark:border-white dark:bg-white/5 dark:text-gray-200">
+                  <strong className="font-semibold">Ditulis {formatDate(post.date)}.</strong>{' '}
+                  {note}{' '}
+                  <a
+                    href="https://laravel.com/docs"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="font-semibold underline underline-offset-4"
+                  >
+                    Cek dokumentasi resmi Laravel
+                  </a>{' '}
+                  untuk versi terbaru.
+                </p>
               </header>
 
-              <div
-                id="content"
-                className="prose mt-10 border-t border-gray-950/5 pt-10 dark:border-white/10"
-              >
+              {headings.length > 1 ? (
+                <details className="mt-8 border-y border-gray-950/20 py-1 xl:hidden dark:border-white/25">
+                  <summary className="flex min-h-11 cursor-pointer items-center font-mono text-xs text-gray-950 dark:text-white">
+                    Daftar isi ({headings.length})
+                  </summary>
+                  <ul className="space-y-1 pb-3 text-base/7 text-gray-800 dark:text-gray-200">
+                    {headings.map((heading) => (
+                      <li key={heading.id} className={heading.level === 3 ? 'pl-4' : ''}>
+                        <a href={`#${heading.id}`} className="inline-flex min-h-11 items-center underline underline-offset-4">
+                          {heading.text}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </details>
+              ) : null}
+
+              <div id="content" className="prose mt-10">
                 <Markdown blocks={content} />
               </div>
 
@@ -58,47 +88,35 @@ export function PostPage(handle: Handle<{
               </div>
 
               {previous || next ? (
-                <nav className="mt-12 grid gap-4 border-t border-gray-950/5 pt-8 sm:grid-cols-2 dark:border-white/10">
+                <nav aria-label="Artikel lain" className="mt-12 grid gap-px bg-gray-950/15 sm:grid-cols-2 dark:bg-white/20">
                   {previous ? (
-                    <a
-                      href={postUrl(previous.slug)}
-                      className="group rounded-xl p-4 outline outline-gray-950/10 hover:bg-gray-950/2.5 dark:outline-white/15 dark:hover:bg-white/5"
-                    >
-                      <div className="text-xs/5 text-gray-500">Artikel sebelumnya</div>
-                      <div className="mt-1 text-sm/6 font-medium text-gray-950 dark:text-white">
-                        {previous.title}
-                      </div>
+                    <a href={postUrl(previous.slug)} className="group block bg-gray-50 p-4 hover:bg-[var(--hl)] hover:text-gray-950 dark:bg-gray-950">
+                      <span className="font-mono text-xs text-gray-600 group-hover:text-gray-950 dark:text-gray-400 dark:group-hover:text-white">&larr; Lebih lama</span>
+                      <span className="mt-1 block text-base/6 font-medium text-gray-950 dark:text-white">{previous.title}</span>
                     </a>
                   ) : (
-                    <div />
+                    <div className="hidden bg-gray-50 sm:block dark:bg-gray-950" />
                   )}
                   {next ? (
-                    <a
-                      href={postUrl(next.slug)}
-                      className="group rounded-xl p-4 text-right outline outline-gray-950/10 hover:bg-gray-950/2.5 dark:outline-white/15 dark:hover:bg-white/5"
-                    >
-                      <div className="text-xs/5 text-gray-500">Artikel berikutnya</div>
-                      <div className="mt-1 text-sm/6 font-medium text-gray-950 dark:text-white">
-                        {next.title}
-                      </div>
+                    <a href={postUrl(next.slug)} className="group block bg-gray-50 p-4 sm:text-right hover:bg-[var(--hl)] hover:text-gray-950 dark:bg-gray-950">
+                      <span className="font-mono text-xs text-gray-600 group-hover:text-gray-950 dark:text-gray-400 dark:group-hover:text-white">Lebih baru &rarr;</span>
+                      <span className="mt-1 block text-base/6 font-medium text-gray-950 dark:text-white">{next.title}</span>
                     </a>
                   ) : null}
                 </nav>
               ) : null}
 
               {related.length > 0 ? (
-                <section className="mt-12 border-t border-gray-950/5 pt-8 dark:border-white/10">
-                  <h2 className="text-sm/6 font-semibold text-gray-950 dark:text-white">
-                    Artikel terkait
-                  </h2>
-                  <ul className="mt-4 space-y-3">
+                <section className="mt-12">
+                  <h2 className="font-mono text-xs text-gray-600 dark:text-gray-400">Catatan terkait</h2>
+                  <ul className="mt-2">
                     {related.map((item) => (
                       <li key={item.slug}>
                         <a
                           href={postUrl(item.slug)}
-                          className="text-sm/6 text-gray-700 hover:text-gray-950 dark:text-gray-400 dark:hover:text-white"
+                          className="flex min-h-11 items-center border-t border-gray-950/10 text-lg/7 text-gray-950 dark:border-white/10 dark:text-white"
                         >
-                          {item.title}
+                          <span className="hl-target">{item.title}</span>
                         </a>
                       </li>
                     ))}
@@ -108,8 +126,8 @@ export function PostPage(handle: Handle<{
             </article>
 
             {headings.length > 1 ? (
-              <aside className="mt-16 lg:mt-0 lg:block">
-                <div className="lg:sticky lg:top-24">
+              <aside className="hidden xl:block">
+                <div className="sticky top-24">
                   <TableOfContents headings={headings} />
                 </div>
               </aside>

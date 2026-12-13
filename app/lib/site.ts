@@ -26,8 +26,7 @@ export const trademark = {
 } as const
 
 export const navigation: { label: string; href: string }[] = [
-  { label: 'Artikel', href: '/arsip' },
-  { label: 'Sumber Belajar', href: '/sumber-belajar' },
-  { label: 'Cerita Developer', href: '/cerita-developer' },
-  { label: 'Tentang', href: '/tentang' },
+  { label: 'Catatan', href: '/' },
+  { label: 'Sumber belajar', href: '/sumber-belajar/' },
+  { label: 'Tentang', href: '/tentang/' },
 ]

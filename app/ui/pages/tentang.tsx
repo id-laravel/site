@@ -14,7 +14,7 @@ export function TentangPage(handle: Handle<{
     return (
       <SiteLayout currentPath="/tentang">
         <Container className="py-16">
-          <h1 className="text-3xl/10 font-normal tracking-tight text-gray-950 dark:text-white">
+          <h1 className="text-3xl/10 font-semibold tracking-[-0.01em] text-gray-950 dark:text-white">
             Tentang ID Laravel
           </h1>
 

@@ -28,6 +28,7 @@ Perintah lain:
 npm run css        # build Tailwind ke public/styles.css
 npm run typecheck  # tsc --noEmit
 npm start          # mode produksi
+npm run build      # situs statis ke dist/ (untuk Cloudflare Pages)
 ```
 
 > Jalankan `npm run css` setiap kali menambah kelas Tailwind baru — `npm run dev` tidak

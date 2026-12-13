@@ -6,7 +6,7 @@ export function KontakPage() {
     <SiteLayout currentPath="/kontak">
       <Container className="py-16">
         <div className="max-w-2xl">
-          <h1 className="text-3xl/10 font-normal tracking-tight text-gray-950 dark:text-white">
+          <h1 className="text-3xl/10 font-semibold tracking-[-0.01em] text-gray-950 dark:text-white">
             Kontak &amp; kontribusi
           </h1>
           <p className="mt-5 text-base/7 text-gray-600 dark:text-gray-400">
@@ -15,7 +15,7 @@ export function KontakPage() {
             baru saja mereka pelajari.
           </p>
 
-          <div className="mt-10 rounded-2xl bg-gray-950/2.5 p-6 outline outline-gray-950/5 sm:p-8 dark:bg-white/5 dark:outline-white/10">
+          <div className="mt-10 rounded-none bg-gray-950/2.5 p-6 outline outline-gray-950/5 sm:p-8 dark:bg-white/5 dark:outline-white/10">
             <h2 className="text-sm/6 font-semibold text-gray-950 dark:text-white">
               Mengirim tulisan
             </h2>
@@ -32,13 +32,13 @@ export function KontakPage() {
                 href={site.github}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex rounded-full bg-gray-950 px-4 py-1.5 text-sm/7 font-semibold text-white hover:bg-gray-800 dark:bg-white dark:text-gray-950 dark:hover:bg-gray-200"
+                className="inline-flex rounded-none bg-gray-950 px-4 py-1.5 text-sm/7 font-semibold text-white hover:bg-gray-800 dark:bg-white dark:text-gray-950 dark:hover:bg-gray-200"
               >
                 Buka repositori
               </a>
               <a
                 href={`mailto:${site.email}?subject=Kontribusi%20tulisan`}
-                className="inline-flex rounded-full px-4 py-1.5 text-sm/7 font-semibold text-gray-950 outline outline-gray-950/10 hover:bg-gray-950/5 dark:text-white dark:outline-white/15 dark:hover:bg-white/5"
+                className="inline-flex rounded-none px-4 py-1.5 text-sm/7 font-semibold text-gray-950 outline outline-gray-950/10 hover:bg-gray-950/5 dark:text-white dark:outline-white/15 dark:hover:bg-white/5"
               >
                 Kirim lewat email
               </a>

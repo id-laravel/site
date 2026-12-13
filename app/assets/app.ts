@@ -127,7 +127,52 @@ function initCopyButtons(): void {
   })
 }
 
+
+function normalize(text: string): string {
+  return text.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim()
+}
+
+// Filters the post index as you type. Rows carry a lowercase `data-search`.
+function initIndexSearch(): void {
+  // The search box only makes sense with JavaScript, so it ships hidden.
+  for (let wrap of document.querySelectorAll<HTMLElement>('[data-index-search-wrap]')) wrap.hidden = false
+
+  document.addEventListener('input', (event) => {
+    let input = event.target
+    if (!(input instanceof HTMLInputElement) || !input.hasAttribute('data-index-search')) return
+
+    let index = document.querySelector<HTMLElement>('[data-index]')
+    if (!index) return
+
+    let tokens = normalize(input.value).split(/\s+/).filter(Boolean)
+    let visible = 0
+
+    for (let row of index.querySelectorAll<HTMLElement>('[data-row]')) {
+      let haystack = normalize(row.dataset.search ?? '')
+      let match = tokens.every((token) => haystack.includes(token))
+      row.hidden = !match
+      if (match) visible += 1
+    }
+
+    for (let year of index.querySelectorAll<HTMLElement>('[data-year]')) {
+      year.hidden = !year.querySelector('[data-row]:not([hidden])')
+      let shown = year.querySelectorAll('[data-row]:not([hidden])').length
+      let label = year.querySelector<HTMLElement>('[data-year-count]')
+      if (label) label.textContent = `${shown} catatan`
+    }
+
+    index.querySelector<HTMLElement>('[data-index-empty]')!.hidden = visible > 0
+
+    let count = document.querySelector<HTMLElement>('[data-index-count]')
+    if (count) {
+      count.dataset.original ??= count.textContent ?? ''
+      count.textContent = tokens.length > 0 ? `${visible} catatan cocok` : count.dataset.original
+    }
+  })
+}
+
 export function initApp(): void {
+  initIndexSearch()
   initDialogs()
   initTableOfContents()
   initCopyButtons()
